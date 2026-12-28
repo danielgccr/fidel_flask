@@ -1,0 +1,7 @@
+SELECT titulo, date, uris, texto,
+		 (LENGTH(texto) - LENGTH(REPLACE(lower(texto), lower("libertad"), ""))) / LENGTH(lower("libertad"))  AS no_words 
+		FROM discursos_fidel GROUP BY texto HAVING no_words > 0 ORDER BY no_words DESC;
+		
+SELECT CAST(DATE as date) AS date FROM discursos_fidel;
+
+SELECT titulo, date, uris, texto FROM discursos_fidel WHERE texto LIKE '% libertad%';

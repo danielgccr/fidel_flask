@@ -1,0 +1,169 @@
+#results {
+    background-color: #0172ad;
+    color: #FFF;
+    padding: .5em .75em;
+    font-size: 1.15em;
+    border-radius: 6px;
+    gap: 1em;
+    flex-wrap: wrap;
+}
+.results-summary,
+.results-actions {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+.icon-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #FFF;
+    padding: .25em .6em;
+    margin: 0;
+    font-size: .85em;
+    line-height: 1.3;
+    width: auto;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.icon-btn:hover,
+.icon-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #FFF;
+}
+#favorite {
+    color: rgba(255, 255, 255, 0.65);
+}
+#favorite.is-favorite {
+    color: #ffcd02;
+    border-color: #ffcd02;
+}
+.export-dropdown {
+    margin: 0;
+}
+.export-dropdown summary {
+    padding: .25em .6em;
+    margin: 0;
+    height: auto;
+    line-height: 1.3;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFF;
+}
+.export-dropdown summary::after {
+    filter: brightness(0) invert(1);
+}
+.title {
+    gap: 4em;
+    padding: 1em 0em 0.5em 0em;
+}
+#results, .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.content {
+    padding: 1em;
+    border: 1px solid #0172ad;
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.content:hover {
+    opacity: .75;
+}
+.discurso {
+    margin-top: .35em;
+    line-height: 1.5;
+}
+.ocurrencias {
+    border-radius: 4px;
+    background-color: #0172ad;
+    font-weight: bolder;
+    color: #FFF;
+    padding: 4px 8px;
+    width: fit-content;
+    white-space: nowrap;
+}
+#plot {
+    margin: 1em auto 1em auto;
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.titulo {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.date {
+    display: block;
+    font-size: .75em;
+    font-weight: bolder;
+}
+.saved-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #363636;
+    color: #FFF;
+    padding: .75em 1em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.saved-search a {
+    color: #FFF;
+}
+.delete-search {
+    background: transparent;
+    border: none;
+    color: #ff6b6b;
+    padding: .2em .4em;
+    margin: 0;
+    width: auto;
+    cursor: pointer;
+    font-size: 1.1em;
+    line-height: 1;
+}
+.delete-search:hover {
+    color: #ff9e9e;
+}
+.flashes {
+    background-color: #b71c1c;
+    color: #FFF;
+    padding: .75em 1em;
+    border-radius: 6px;
+    margin-bottom: 1em;
+}
+.data {
+    background-color: var(--pico-primary-background);
+    border-radius: 8px;
+    padding: .5em;
+    color: #FFF;
+    line-height: 1;
+    text-align: center;
+    font-size: 2.4em;
+    font-weight: bolder;
+}
+.info-small {
+    font-weight: bolder;
+    display: block;
+    font-size: .25em;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5em;
+    margin: 2em 0 1em 0;
+    flex-wrap: wrap;
+}
+.pagination a[role="button"],
+.pagination button {
+    margin: 0;
+    padding: .35em .8em;
+    width: auto;
+}
+.pagination-info {
+    padding: 0 .75em;
+    font-weight: bold;
+}

@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+        <div id="results">
+            <div class="results-summary">
+                {% if total_records > 1 %}<strong>{{ total_records }}</strong> resultados{% else %}<strong>{{ total_records }}</strong> resultado{% endif %} para /<mark>{{ term }}</mark>/
+                <button type="button" id="favorite" class="icon-btn" aria-label="Guardar búsqueda en favoritos" aria-pressed="false" title="Guardar búsqueda">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="results-actions">
+                <button type="button" id="share-btn" class="icon-btn" title="Copiar enlace de esta búsqueda">
+                    <i class="fa-solid fa-share" aria-hidden="true"></i> <span id="share-label">Compartir</span>
+                </button>
+                <details class="dropdown export-dropdown">
+                    <summary role="button" class="icon-btn">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i> Exportar...
+                    </summary>
+                    <ul>
+                        <li>
+                            <a href="{{ url_for('export_results', term=term, format='csv') }}">
+                                <i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('export_results', term=term, format='json') }}">
+                                <i class="fa-solid fa-file-code" aria-hidden="true"></i> JSON
+                            </a>
+                        </li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+
+        <div id="dashboard">
+            <img id="plot" src="data:image/png;base64,{{ plot }}" alt="Gráfico de menciones de {{ term }} por año"/>
+
+            <div class="grid">
+                <div class="data column">
+                    {{ total }} <br/>
+                    <span class="info-small">menciones en total</span>
+                </div>
+                <div class="data column">
+                    {{ avg }} <br/>
+                    <span class="info-small">menciones por discurso</span>
+                </div>
+                <div class="data column">
+                    {{ most_common }} <br/>
+                    <span class="info-small">año más común</span>
+                </div>
+                <div class="data column">
+                    {{ least_common }} <br/>
+                    <span class="info-small">año menos común</span>
+                </div>
+            </div>
+        </div>
+
+        {% for idx, row in data.iterrows() %}
+        <div class="result">
+            <div class="title">
+                <div class="titulo" title="{{ row.year }} · {{ row.titulo }}">{{ row.year }} · {{ row.titulo }}</div>
+                <div class="ocurrencias">
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                    {% if row.no_words > 1 %}{{ row.no_words }} menciones{% else %}{{ row.no_words }} mención{% endif %}
+                </div>
+            </div>
+            <a class="content" href="{{ row.uris }}" target="_blank" rel="noopener noreferrer">
+                <span class="date"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> {{ row.date }}</span>
+                <div class="discurso">{{ row.extract }}</div>
+            </a>
+        </div>
+        {% endfor %}
+
+        {% if total_pages > 1 %}
+        <nav class="pagination" aria-label="Paginación de resultados">
+            {% if has_prev %}
+                <a role="button" class="outline" href="{{ url_for('results', term=term, page=1) }}" aria-label="Primera página">&laquo;</a>
+                <a role="button" class="outline" href="{{ url_for('results', term=term, page=page - 1) }}">Anterior</a>
+            {% else %}
+                <button type="button" class="outline" disabled aria-label="Primera página">&laquo;</button>
+                <button type="button" class="outline" disabled>Anterior</button>
+            {% endif %}
+
+            <span class="pagination-info">Página {{ page }} de {{ total_pages }}</span>
+
+            {% if has_next %}
+                <a role="button" class="outline" href="{{ url_for('results', term=term, page=page + 1) }}">Siguiente</a>
+                <a role="button" class="outline" href="{{ url_for('results', term=term, page=total_pages) }}" aria-label="Última página">&raquo;</a>
+            {% else %}
+                <button type="button" class="outline" disabled>Siguiente</button>
+                <button type="button" class="outline" disabled aria-label="Última página">&raquo;</button>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        <hr/>
+        <p><a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Regresar</a></p>
+
+    <script>
+        const term = {{ term | tojson }};
+        const records = {{ total_records | tojson }};
+        const searchKey = `${term.trim().toLowerCase().replace(/\s+/g, "_")}_data`;
+        const legacyKey = `${term.replace(/\s/g, "_")}_data`;
+
+        const favoriteBtn = document.getElementById("favorite");
+        const shareBtn = document.getElementById("share-btn");
+        const shareLabel = document.getElementById("share-label");
+
+        const isSaved = () => Boolean(localStorage.getItem(searchKey) || localStorage.getItem(legacyKey));
+
+        const syncFavoriteUI = () => {
+            const saved = isSaved();
+            favoriteBtn.classList.toggle("is-favorite", saved);
+            favoriteBtn.setAttribute("aria-pressed", String(saved));
+            favoriteBtn.title = saved ? "Quitar de búsquedas guardadas" : "Guardar búsqueda";
+        };
+
+        favoriteBtn.addEventListener("click", () => {
+            if (isSaved()) {
+                localStorage.removeItem(searchKey);
+                localStorage.removeItem(legacyKey);
+            } else {
+                localStorage.setItem(searchKey, JSON.stringify({ term, records }));
+            }
+            syncFavoriteUI();
+        });
+
+        shareBtn.addEventListener("click", async () => {
+            const shareUrl = window.location.href;
+            const shareTitle = `Menciones de «${term}» en los discursos de Fidel`;
+
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title: shareTitle, url: shareUrl });
+                    return;
+                }
+                await navigator.clipboard.writeText(shareUrl);
+                shareLabel.textContent = "¡Copiado!";
+                setTimeout(() => {
+                    shareLabel.textContent = "Compartir";
+                }, 2000);
+            } catch (_) {
+                window.prompt("Copia este enlace:", shareUrl);
+            }
+        });
+
+        syncFavoriteUI();
+    </script>
+{% endblock %}

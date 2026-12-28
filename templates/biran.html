@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+        <header>
+            <h1>Ecos del huracán Ruz, originario de Birán (1959-2008)</h1>
+        </header>
+        <hr/>
+        <p>¿De qué hablaba el Fifo? Se aceptan términos en la búsqueda, como <mark>libertad</mark> o <mark>Estados Unidos</mark>.</p>
+        <form method="post" role="search">
+            <input
+                type="text"
+                name="search"
+                id="search"
+                placeholder="Inserta un término"
+                required
+            />
+            <button type="submit">Buscar</button>
+        </form>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flashes" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <hr/>
+        <h2>Búsquedas guardadas</h2>
+        <div id="searches"></div>
+        <script>
+            const searchesEl = document.getElementById("searches");
+            const resultsBaseUrl = "{{ url_for('index') }}results/";
+
+            const getSavedSearches = () => {
+                const items = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (!key || !key.endsWith("_data")) continue;
+                    try {
+                        const parsed = JSON.parse(localStorage.getItem(key));
+                        if (parsed && typeof parsed.term === "string") {
+                            items.push({ key, term: parsed.term, records: parsed.records });
+                        }
+                    } catch (_) {
+                        // Ignorar entradas no válidas en localStorage
+                    }
+                }
+                return items.sort((a, b) => a.term.localeCompare(b.term, "es"));
+            };
+
+            const renderSavedSearches = () => {
+                const items = getSavedSearches();
+                searchesEl.replaceChildren();
+
+                if (items.length === 0) {
+                    const empty = document.createElement("p");
+                    empty.textContent = "No hay búsquedas guardadas.";
+                    searchesEl.appendChild(empty);
+                    return;
+                }
+
+                for (const item of items) {
+                    const row = document.createElement("div");
+                    row.className = "saved-search";
+
+                    const linkWrap = document.createElement("div");
+                    const link = document.createElement("a");
+                    link.href = `${resultsBaseUrl}${encodeURIComponent(item.term)}/`;
+
+                    const searchIcon = document.createElement("i");
+                    searchIcon.className = "fa-solid fa-magnifying-glass";
+                    searchIcon.setAttribute("aria-hidden", "true");
+
+                    const countLabel = item.records === 1 ? "resultado" : "resultados";
+                    link.append(searchIcon, ` ${item.term} (${item.records} ${countLabel})`);
+                    linkWrap.appendChild(link);
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.type = "button";
+                    deleteBtn.className = "delete-search";
+                    deleteBtn.setAttribute("aria-label", `Eliminar búsqueda guardada ${item.term}`);
+                    deleteBtn.title = "Eliminar búsqueda guardada";
+
+                    const deleteIcon = document.createElement("i");
+                    deleteIcon.className = "fa-solid fa-circle-xmark";
+                    deleteIcon.setAttribute("aria-hidden", "true");
+                    deleteBtn.appendChild(deleteIcon);
+
+                    deleteBtn.addEventListener("click", () => {
+                        localStorage.removeItem(item.key);
+                        renderSavedSearches();
+                    });
+
+                    row.append(linkWrap, deleteBtn);
+                    searchesEl.appendChild(row);
+                }
+            };
+
+            window.addEventListener("load", renderSavedSearches);
+        </script>
+{% endblock %}

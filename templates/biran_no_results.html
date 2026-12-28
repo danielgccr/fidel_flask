@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>No hay resultados para «{{ term }}», lo lamentamos</h1>
+<p><a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a buscar</a></p>
+{% endblock %}
