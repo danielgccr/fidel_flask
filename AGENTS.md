@@ -9,6 +9,7 @@ Webapp en Flask (*Ecos del huracán Ruz, originario de Birán*) para buscar menc
 - **Arrancar la webapp:** `uv run flask run` (configurada en `.flaskenv` en `http://127.0.0.1:8006`).
 - **Reconstruir la base de datos en español desde los HTML locales:** `uv run python fidel.py` (opcionalmente `--scrape` para refrescar `discursos.txt` desde `cuba.cu`).
 - **Reconstruir la base de datos en inglés desde `DHCastro-master/`:** `uv run python fidel_en.py`.
+- **Ejecutar el análisis NLP bilingüe y regenerar informe, CSVs y gráficas:** `uv run python -m nlp.analyze`.
 
 ## Estructura y base de datos
 
@@ -21,7 +22,8 @@ Webapp en Flask (*Ecos del huracán Ruz, originario de Birán*) para buscar menc
 - `app.py`: aplicación Flask (`/` y `/results/<term>/`, gráfico temporal con Matplotlib).
 - `templates/` y `static/css/styles.css`: interfaz con PicoCSS y Font Awesome (`base.html`, `biran.html`, `biran_results.html`, `biran_no_results.html`).
 - `fidel.py` y `fidel_en.py`: scripts de limpieza y volcado a SQLite para los corpus en español e inglés.
-- `nlp/`: utilidades y listas de *stopwords* bilingües (`stopwords_es.txt`, `stopwords_corpus.txt`, `stopwords_en.txt`, `stopwords_corpus_en.txt`, `stopwords.py`).
+- `nlp/`: utilidades, *stopwords* bilingües (`stopwords_es.txt`, `stopwords_corpus.txt`, `stopwords_en.txt`, `stopwords_corpus_en.txt`, `stopwords.py`), mapa de conceptos (`concepts.py`) y pipeline de análisis longitudinal (`analyze.py`).
+- `analysis/`: resultados generados por `nlp/analyze.py` (`informe_nlp.md`, 11 CSVs en `analysis/data/` y 6 gráficas PNG en `analysis/figures/`).
 - `discursos/` y `DHCastro-master/`: fuentes originales descargadas (`1.135` HTMLs de `cuba.cu` y `2.402` `.txt` de LANIC/FBIS).
 - `discursos.txt` y `consultas_fidel`: listado de URLs descargadas y consultas SQL de prueba.
 
@@ -36,7 +38,8 @@ Webapp en Flask (*Ecos del huracán Ruz, originario de Birán*) para buscar menc
 - [x] Completar la limpieza del corpus (`fidel.py` y `discursos_fidel.sqlite`) y retirar residuos (`fidel.db`, `discursos/discursos.txt`): recuperados 7 discursos truncados por `items[-1]`, decodificados escapes hex CP1252 (`f150197e.html`, `f030299e.html`), eliminadas cabeceras/separadores taquigráficos y normalizados `\xa0`, `\xad` y títulos
 - [x] Definir las _stopwords_ en español (`nlp/stopwords_es.txt`, `nlp/stopwords_corpus.txt` y `nlp/stopwords.py`): 802 stopwords generales depuradas desde `Alir3z4/stop-words` + 108 específicas del corpus más filtro de acotaciones entre paréntesis
 - [x] Limpiar, deduplicar, clasificar y cargar el corpus en inglés 1959–1996 (`fidel_en.py` → `discursos_fidel_en.sqlite`, 2.288 documentos: 1.366 `speech`, 474 `interview`, 448 `report_3p`) y añadir _stopwords_ en inglés (`nlp/stopwords_en.txt`: 357 + `nlp/stopwords_corpus_en.txt`: 170, más filtro de acotaciones FBIS `[...]`)
+- [x] Definir los conceptos de interés bilingües (`nlp/concepts.py`: 36 conceptos en 8 bloques + 12 figuras clave, contemplando el corte de 1996 en inglés)
+- [x] Realizar el análisis NLP longitudinal por décadas y contraste ES vs EN (`nlp/analyze.py` → `analysis/informe_nlp.md`, 11 CSVs en `analysis/data/` y 6 gráficas en `analysis/figures/`)
 
 ### En curso / Pendientes
-- [ ] Definir los conceptos de interés (en español e inglés, teniendo en cuenta el corte de 1996 del corpus en inglés)
-- [ ] Hacer un análisis NLP (procesado de lenguaje natural) a fondo como complemento a la aplicación web, viendo conceptos por décadas y contrastando ambos corpus
+- *(Sin pasos pendientes en la hoja de ruta inicial; posibles ampliaciones: integrar el corpus inglés o el panel de análisis por décadas en la webapp Flask)*

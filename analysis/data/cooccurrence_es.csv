@@ -1,0 +1,631 @@
+concept_a,concept_b,corr_r
+Socialismo y comunismo,URSS y campo socialista,0.553
+Estados Unidos,Terrorismo y exilio/Miami,0.47
+Imperialismo / Yanqui,Pueblo y masas,0.467
+Revolución,Pueblo y masas,0.466
+Patria y soberanía,Pueblo y masas,0.465
+Terrorismo y exilio/Miami,Iraq / Posada Carriles,0.451
+Educación y escuelas,Juventud y estudiantes,0.427
+Revolución,Imperialismo / Yanqui,0.421
+Imperialismo / Yanqui,Internacionalismo y Tercer Mundo,0.406
+Socialismo y comunismo,Capitalismo y neoliberalismo,0.405
+"Defensa, armas y guerra",Paz y desarme nuclear,0.386
+América Latina y Caribe,Chávez / ALBA,0.36
+Socialismo y comunismo,Imperialismo / Yanqui,0.34
+Estados Unidos,Iraq / Posada Carriles,0.334
+Internacionalismo y Tercer Mundo,Pueblo y masas,0.326
+Capitalismo y neoliberalismo,URSS y campo socialista,0.287
+Socialismo y comunismo,Compañeros / Comrades,0.287
+Patria y soberanía,Consignas (Patria/Socialismo o Muerte),0.285
+Azúcar y zafra,Trabajo y clase obrera,0.278
+Patria y soberanía,"Defensa, armas y guerra",0.273
+URSS y campo socialista,Compañeros / Comrades,0.266
+Internacionalismo y Tercer Mundo,Compañeros / Comrades,0.265
+Imperialismo / Yanqui,URSS y campo socialista,0.261
+Patria y soberanía,Internacionalismo y Tercer Mundo,0.26
+Imperialismo / Yanqui,Patria y soberanía,0.245
+Imperialismo / Yanqui,"Defensa, armas y guerra",0.244
+Revolución,Socialismo y comunismo,0.24
+"Defensa, armas y guerra",Pueblo y masas,0.234
+Estados Unidos,Bloqueo / Embargo,0.234
+Deuda externa y FMI/BM,Medio ambiente y clima,0.234
+Reforma agraria y campo,Trabajo y clase obrera,0.233
+Período Especial y energía,Medio ambiente y clima,0.228
+Revolución,Compañeros / Comrades,0.225
+Libertad,Pueblo y masas,0.22
+Revolución,Patria y soberanía,0.218
+Socialismo y comunismo,Internacionalismo y Tercer Mundo,0.218
+Libertad,Patria y soberanía,0.218
+Estados Unidos,"Defensa, armas y guerra",0.214
+Salud y medicina,Ciencia y biotecnología,0.208
+Imperialismo / Yanqui,Compañeros / Comrades,0.208
+Período Especial y energía,Turismo y divisas,0.199
+"Defensa, armas y guerra",Terrorismo y exilio/Miami,0.198
+Paz y desarme nuclear,Iraq / Posada Carriles,0.195
+"Defensa, armas y guerra",Iraq / Posada Carriles,0.194
+Revolución,Reforma agraria y campo,0.192
+Revolución,Trabajo y clase obrera,0.188
+Globalización,Medio ambiente y clima,0.188
+Imperialismo / Yanqui,Capitalismo y neoliberalismo,0.183
+Período Especial y energía,Ciencia y biotecnología,0.181
+Democracia,Derechos humanos,0.181
+Deuda externa y FMI/BM,Turismo y divisas,0.179
+Trabajo y clase obrera,Compañeros / Comrades,0.176
+Reforma agraria y campo,Azúcar y zafra,0.172
+Revolución,Juventud y estudiantes,0.17
+Estados Unidos,Paz y desarme nuclear,0.167
+Imperialismo / Yanqui,Paz y desarme nuclear,0.166
+Capitalismo y neoliberalismo,Deuda externa y FMI/BM,0.161
+URSS y campo socialista,Paz y desarme nuclear,0.161
+URSS y campo socialista,"Defensa, armas y guerra",0.159
+Democracia,Pueblo y masas,0.157
+Deuda externa y FMI/BM,Paz y desarme nuclear,0.157
+Educación y escuelas,Batalla de Ideas,0.156
+Pueblo y masas,Compañeros / Comrades,0.155
+América Latina y Caribe,Deuda externa y FMI/BM,0.152
+Libertad,Democracia,0.152
+Estados Unidos,Medio ambiente y clima,0.152
+Libertad,"Defensa, armas y guerra",0.149
+Socialismo y comunismo,Pueblo y masas,0.148
+América Latina y Caribe,Pueblo y masas,0.148
+Deuda externa y FMI/BM,Globalización,0.146
+URSS y campo socialista,Pueblo y masas,0.144
+Internacionalismo y Tercer Mundo,Paz y desarme nuclear,0.143
+Capitalismo y neoliberalismo,Internacionalismo y Tercer Mundo,0.14
+Capitalismo y neoliberalismo,Globalización,0.137
+Capitalismo y neoliberalismo,Período Especial y energía,0.134
+Educación y escuelas,Ciencia y biotecnología,0.133
+Bloqueo / Embargo,"Defensa, armas y guerra",0.133
+Socialismo y comunismo,Paz y desarme nuclear,0.132
+Bloqueo / Embargo,URSS y campo socialista,0.131
+Democracia,Estados Unidos,0.128
+Internacionalismo y Tercer Mundo,Deuda externa y FMI/BM,0.126
+URSS y campo socialista,Internacionalismo y Tercer Mundo,0.124
+Internacionalismo y Tercer Mundo,"Defensa, armas y guerra",0.122
+Bloqueo / Embargo,Período Especial y energía,0.121
+Trabajo y clase obrera,Educación y escuelas,0.119
+Imperialismo / Yanqui,Consignas (Patria/Socialismo o Muerte),0.118
+Libertad,Terrorismo y exilio/Miami,0.117
+América Latina y Caribe,Globalización,0.117
+Estados Unidos,Turismo y divisas,0.117
+Capitalismo y neoliberalismo,Ciencia y biotecnología,0.117
+Libertad,Internacionalismo y Tercer Mundo,0.116
+Capitalismo y neoliberalismo,Paz y desarme nuclear,0.116
+Turismo y divisas,Medio ambiente y clima,0.115
+Democracia,Patria y soberanía,0.115
+Revolución,"Defensa, armas y guerra",0.114
+Bloqueo / Embargo,Terrorismo y exilio/Miami,0.113
+Bloqueo / Embargo,Derechos humanos,0.112
+Democracia,Bloqueo / Embargo,0.111
+Patria y soberanía,Paz y desarme nuclear,0.11
+Juventud y estudiantes,Batalla de Ideas,0.109
+Ciencia y biotecnología,Medio ambiente y clima,0.108
+Libertad,Iraq / Posada Carriles,0.106
+Internacionalismo y Tercer Mundo,Consignas (Patria/Socialismo o Muerte),0.106
+Paz y desarme nuclear,Pueblo y masas,0.106
+Libertad,Estados Unidos,0.104
+Período Especial y energía,Chávez / ALBA,0.102
+Paz y desarme nuclear,"Religión, Iglesia y Papa",0.102
+Azúcar y zafra,Período Especial y energía,0.101
+Ciencia y biotecnología,Juventud y estudiantes,0.099
+Compañeros / Comrades,Consignas (Patria/Socialismo o Muerte),0.098
+Libertad,Derechos humanos,0.098
+Socialismo y comunismo,"Defensa, armas y guerra",0.095
+Capitalismo y neoliberalismo,Bloqueo / Embargo,0.095
+Democracia,Paz y desarme nuclear,0.093
+Capitalismo y neoliberalismo,Derechos humanos,0.089
+Bloqueo / Embargo,Paz y desarme nuclear,0.088
+Socialismo y comunismo,Bloqueo / Embargo,0.088
+Imperialismo / Yanqui,Democracia,0.086
+Revolución,Mujeres,0.086
+Estados Unidos,América Latina y Caribe,0.085
+Paz y desarme nuclear,Terrorismo y exilio/Miami,0.085
+Democracia,Deuda externa y FMI/BM,0.085
+Revolución,URSS y campo socialista,0.084
+Pueblo y masas,Consignas (Patria/Socialismo o Muerte),0.083
+Libertad,Paz y desarme nuclear,0.083
+Educación y escuelas,Consignas (Patria/Socialismo o Muerte),0.081
+Democracia,América Latina y Caribe,0.081
+Estados Unidos,Derechos humanos,0.081
+Salud y medicina,Juventud y estudiantes,0.081
+Terrorismo y exilio/Miami,Consignas (Patria/Socialismo o Muerte),0.08
+Trabajo y clase obrera,Mujeres,0.08
+Socialismo y comunismo,Patria y soberanía,0.08
+Deuda externa y FMI/BM,Período Especial y energía,0.079
+Capitalismo y neoliberalismo,Chávez / ALBA,0.077
+Medio ambiente y clima,Iraq / Posada Carriles,0.077
+Libertad,"Religión, Iglesia y Papa",0.076
+Salud y medicina,Batalla de Ideas,0.076
+Capitalismo y neoliberalismo,Trabajo y clase obrera,0.075
+Juventud y estudiantes,Compañeros / Comrades,0.075
+Revolución,Libertad,0.074
+Imperialismo / Yanqui,Bloqueo / Embargo,0.074
+Estados Unidos,Deuda externa y FMI/BM,0.072
+URSS y campo socialista,Trabajo y clase obrera,0.071
+Socialismo y comunismo,Trabajo y clase obrera,0.071
+Turismo y divisas,Iraq / Posada Carriles,0.07
+Bloqueo / Embargo,América Latina y Caribe,0.069
+Revolución,Consignas (Patria/Socialismo o Muerte),0.068
+Bloqueo / Embargo,"Religión, Iglesia y Papa",0.068
+Imperialismo / Yanqui,América Latina y Caribe,0.066
+Imperialismo / Yanqui,Libertad,0.065
+Democracia,Terrorismo y exilio/Miami,0.063
+Capitalismo y neoliberalismo,América Latina y Caribe,0.063
+Patria y soberanía,América Latina y Caribe,0.062
+Patria y soberanía,Compañeros / Comrades,0.062
+Educación y escuelas,Compañeros / Comrades,0.06
+Libertad,Globalización,0.06
+Internacionalismo y Tercer Mundo,Derechos humanos,0.057
+Educación y escuelas,Salud y medicina,0.056
+Paz y desarme nuclear,Medio ambiente y clima,0.055
+Socialismo y comunismo,Consignas (Patria/Socialismo o Muerte),0.055
+Turismo y divisas,Ciencia y biotecnología,0.054
+Democracia,Internacionalismo y Tercer Mundo,0.053
+América Latina y Caribe,Internacionalismo y Tercer Mundo,0.053
+Derechos humanos,Iraq / Posada Carriles,0.053
+Trabajo y clase obrera,Juventud y estudiantes,0.052
+URSS y campo socialista,Período Especial y energía,0.051
+Terrorismo y exilio/Miami,Derechos humanos,0.051
+Turismo y divisas,Terrorismo y exilio/Miami,0.049
+Juventud y estudiantes,Consignas (Patria/Socialismo o Muerte),0.049
+Reforma agraria y campo,Pueblo y masas,0.048
+Libertad,Consignas (Patria/Socialismo o Muerte),0.048
+América Latina y Caribe,Paz y desarme nuclear,0.048
+América Latina y Caribe,Salud y medicina,0.048
+Imperialismo / Yanqui,Derechos humanos,0.048
+Capitalismo y neoliberalismo,Compañeros / Comrades,0.047
+Turismo y divisas,Derechos humanos,0.047
+Turismo y divisas,Globalización,0.047
+Socialismo y comunismo,Juventud y estudiantes,0.046
+Revolución,Democracia,0.044
+Patria y soberanía,Terrorismo y exilio/Miami,0.043
+Patria y soberanía,Mujeres,0.043
+Revolución,Educación y escuelas,0.043
+Bloqueo / Embargo,Deuda externa y FMI/BM,0.043
+Patria y soberanía,Bloqueo / Embargo,0.042
+Estados Unidos,Período Especial y energía,0.042
+Deuda externa y FMI/BM,Derechos humanos,0.042
+Democracia,"Defensa, armas y guerra",0.041
+Imperialismo / Yanqui,Mujeres,0.041
+Ciencia y biotecnología,Chávez / ALBA,0.04
+Deuda externa y FMI/BM,Chávez / ALBA,0.039
+Revolución,Internacionalismo y Tercer Mundo,0.038
+Internacionalismo y Tercer Mundo,Globalización,0.038
+"Defensa, armas y guerra","Religión, Iglesia y Papa",0.038
+Democracia,"Religión, Iglesia y Papa",0.037
+Medio ambiente y clima,Derechos humanos,0.037
+Bloqueo / Embargo,Iraq / Posada Carriles,0.035
+Bloqueo / Embargo,Mujeres,0.035
+América Latina y Caribe,Turismo y divisas,0.033
+Patria y soberanía,Chávez / ALBA,0.032
+Medio ambiente y clima,Chávez / ALBA,0.031
+Bloqueo / Embargo,Batalla de Ideas,0.031
+URSS y campo socialista,Ciencia y biotecnología,0.031
+Azúcar y zafra,Compañeros / Comrades,0.031
+Período Especial y energía,Iraq / Posada Carriles,0.03
+"Religión, Iglesia y Papa",Iraq / Posada Carriles,0.03
+Período Especial y energía,Batalla de Ideas,0.03
+Democracia,Iraq / Posada Carriles,0.03
+Juventud y estudiantes,Mujeres,0.029
+Mujeres,Pueblo y masas,0.029
+Ciencia y biotecnología,Batalla de Ideas,0.028
+Turismo y divisas,Chávez / ALBA,0.028
+Turismo y divisas,Batalla de Ideas,0.028
+Azúcar y zafra,Ciencia y biotecnología,0.028
+Consignas (Patria/Socialismo o Muerte),Chávez / ALBA,0.027
+Derechos humanos,Batalla de Ideas,0.027
+Terrorismo y exilio/Miami,Pueblo y masas,0.027
+Mujeres,Compañeros / Comrades,0.026
+Globalización,Derechos humanos,0.025
+Imperialismo / Yanqui,Trabajo y clase obrera,0.025
+Terrorismo y exilio/Miami,Batalla de Ideas,0.024
+Deuda externa y FMI/BM,Ciencia y biotecnología,0.023
+Salud y medicina,Mujeres,0.022
+"Defensa, armas y guerra",Medio ambiente y clima,0.022
+Capitalismo y neoliberalismo,Azúcar y zafra,0.022
+Bloqueo / Embargo,Internacionalismo y Tercer Mundo,0.022
+Capitalismo y neoliberalismo,"Defensa, armas y guerra",0.022
+"Defensa, armas y guerra",Derechos humanos,0.021
+Mujeres,Paz y desarme nuclear,0.021
+América Latina y Caribe,Iraq / Posada Carriles,0.021
+Internacionalismo y Tercer Mundo,Medio ambiente y clima,0.021
+URSS y campo socialista,Azúcar y zafra,0.02
+Consignas (Patria/Socialismo o Muerte),Batalla de Ideas,0.02
+Patria y soberanía,URSS y campo socialista,0.02
+Bloqueo / Embargo,Globalización,0.02
+Estados Unidos,"Religión, Iglesia y Papa",0.019
+URSS y campo socialista,Derechos humanos,0.019
+América Latina y Caribe,Medio ambiente y clima,0.019
+Ciencia y biotecnología,Globalización,0.018
+Derechos humanos,"Religión, Iglesia y Papa",0.017
+Medio ambiente y clima,"Religión, Iglesia y Papa",0.017
+"Defensa, armas y guerra",Globalización,0.017
+Reforma agraria y campo,Compañeros / Comrades,0.016
+Capitalismo y neoliberalismo,Turismo y divisas,0.015
+Globalización,"Religión, Iglesia y Papa",0.015
+Paz y desarme nuclear,Globalización,0.015
+Mujeres,Derechos humanos,0.014
+Estados Unidos,Globalización,0.014
+América Latina y Caribe,Terrorismo y exilio/Miami,0.014
+Turismo y divisas,Salud y medicina,0.014
+Pueblo y masas,Chávez / ALBA,0.014
+Libertad,Medio ambiente y clima,0.014
+Azúcar y zafra,Consignas (Patria/Socialismo o Muerte),0.013
+América Latina y Caribe,Ciencia y biotecnología,0.013
+Terrorismo y exilio/Miami,"Religión, Iglesia y Papa",0.012
+Medio ambiente y clima,Batalla de Ideas,0.012
+Globalización,Batalla de Ideas,0.012
+Capitalismo y neoliberalismo,Medio ambiente y clima,0.011
+Educación y escuelas,Mujeres,0.01
+Batalla de Ideas,Iraq / Posada Carriles,0.01
+Terrorismo y exilio/Miami,Medio ambiente y clima,0.009
+Pueblo y masas,Derechos humanos,0.008
+Paz y desarme nuclear,Derechos humanos,0.008
+Reforma agraria y campo,Mujeres,0.008
+Deuda externa y FMI/BM,Batalla de Ideas,0.007
+Imperialismo / Yanqui,Terrorismo y exilio/Miami,0.007
+Socialismo y comunismo,Derechos humanos,0.007
+Reforma agraria y campo,Educación y escuelas,0.006
+Capitalismo y neoliberalismo,Democracia,0.006
+Chávez / ALBA,Iraq / Posada Carriles,0.006
+América Latina y Caribe,Período Especial y energía,0.006
+América Latina y Caribe,Derechos humanos,0.006
+Patria y soberanía,Juventud y estudiantes,0.004
+URSS y campo socialista,Deuda externa y FMI/BM,0.004
+Mujeres,Consignas (Patria/Socialismo o Muerte),0.004
+Deuda externa y FMI/BM,"Defensa, armas y guerra",0.004
+Mujeres,"Defensa, armas y guerra",0.004
+Salud y medicina,Chávez / ALBA,0.003
+Socialismo y comunismo,Democracia,0.002
+Mujeres,"Religión, Iglesia y Papa",0.002
+Estados Unidos,Batalla de Ideas,0.002
+Período Especial y energía,Paz y desarme nuclear,0.002
+Internacionalismo y Tercer Mundo,Salud y medicina,0.002
+Turismo y divisas,Paz y desarme nuclear,0.001
+Libertad,América Latina y Caribe,0.001
+Batalla de Ideas,Chávez / ALBA,0.0
+Globalización,Iraq / Posada Carriles,-0.001
+Trabajo y clase obrera,Pueblo y masas,-0.001
+Ciencia y biotecnología,Paz y desarme nuclear,-0.003
+Reforma agraria y campo,"Religión, Iglesia y Papa",-0.003
+Trabajo y clase obrera,Consignas (Patria/Socialismo o Muerte),-0.003
+"Defensa, armas y guerra",Consignas (Patria/Socialismo o Muerte),-0.003
+Democracia,Globalización,-0.003
+Patria y soberanía,Estados Unidos,-0.003
+Libertad,Deuda externa y FMI/BM,-0.004
+Revolución,Capitalismo y neoliberalismo,-0.004
+Salud y medicina,Derechos humanos,-0.004
+Capitalismo y neoliberalismo,Mujeres,-0.005
+Reforma agraria y campo,Juventud y estudiantes,-0.005
+Bloqueo / Embargo,Consignas (Patria/Socialismo o Muerte),-0.005
+Patria y soberanía,Reforma agraria y campo,-0.006
+Internacionalismo y Tercer Mundo,Chávez / ALBA,-0.006
+Internacionalismo y Tercer Mundo,Terrorismo y exilio/Miami,-0.006
+Socialismo y comunismo,Ciencia y biotecnología,-0.006
+Salud y medicina,Iraq / Posada Carriles,-0.006
+Patria y soberanía,Iraq / Posada Carriles,-0.006
+Bloqueo / Embargo,Turismo y divisas,-0.006
+Azúcar y zafra,Medio ambiente y clima,-0.006
+"Religión, Iglesia y Papa",Batalla de Ideas,-0.006
+Imperialismo / Yanqui,Reforma agraria y campo,-0.007
+Turismo y divisas,"Religión, Iglesia y Papa",-0.007
+Capitalismo y neoliberalismo,Juventud y estudiantes,-0.007
+Socialismo y comunismo,Período Especial y energía,-0.007
+Bloqueo / Embargo,Pueblo y masas,-0.008
+Paz y desarme nuclear,Chávez / ALBA,-0.008
+Bloqueo / Embargo,Azúcar y zafra,-0.008
+Azúcar y zafra,Mujeres,-0.008
+Mujeres,Globalización,-0.008
+Ciencia y biotecnología,Mujeres,-0.009
+Democracia,Medio ambiente y clima,-0.01
+Internacionalismo y Tercer Mundo,Batalla de Ideas,-0.01
+Libertad,Reforma agraria y campo,-0.01
+Patria y soberanía,Derechos humanos,-0.011
+URSS y campo socialista,Consignas (Patria/Socialismo o Muerte),-0.011
+Bloqueo / Embargo,Medio ambiente y clima,-0.011
+Internacionalismo y Tercer Mundo,Mujeres,-0.011
+Período Especial y energía,Consignas (Patria/Socialismo o Muerte),-0.012
+Deuda externa y FMI/BM,Iraq / Posada Carriles,-0.012
+Terrorismo y exilio/Miami,Globalización,-0.012
+Patria y soberanía,Batalla de Ideas,-0.013
+Azúcar y zafra,Turismo y divisas,-0.013
+Democracia,Chávez / ALBA,-0.013
+Socialismo y comunismo,Mujeres,-0.013
+Libertad,Bloqueo / Embargo,-0.013
+Globalización,Chávez / ALBA,-0.013
+Imperialismo / Yanqui,Estados Unidos,-0.014
+Democracia,URSS y campo socialista,-0.014
+Deuda externa y FMI/BM,"Religión, Iglesia y Papa",-0.014
+Estados Unidos,Chávez / ALBA,-0.015
+Salud y medicina,Globalización,-0.016
+Estados Unidos,URSS y campo socialista,-0.016
+"Defensa, armas y guerra",Chávez / ALBA,-0.016
+Socialismo y comunismo,"Religión, Iglesia y Papa",-0.017
+Mujeres,Medio ambiente y clima,-0.017
+Derechos humanos,Chávez / ALBA,-0.017
+Democracia,Consignas (Patria/Socialismo o Muerte),-0.018
+Salud y medicina,"Religión, Iglesia y Papa",-0.018
+América Latina y Caribe,"Religión, Iglesia y Papa",-0.018
+Mujeres,Batalla de Ideas,-0.018
+Revolución,Derechos humanos,-0.018
+Deuda externa y FMI/BM,Mujeres,-0.019
+Ciencia y biotecnología,"Religión, Iglesia y Papa",-0.019
+Socialismo y comunismo,Libertad,-0.019
+Mujeres,Terrorismo y exilio/Miami,-0.019
+Mujeres,Iraq / Posada Carriles,-0.02
+Democracia,Turismo y divisas,-0.02
+Consignas (Patria/Socialismo o Muerte),Derechos humanos,-0.02
+Estados Unidos,Ciencia y biotecnología,-0.02
+América Latina y Caribe,"Defensa, armas y guerra",-0.02
+Capitalismo y neoliberalismo,Consignas (Patria/Socialismo o Muerte),-0.02
+Democracia,Mujeres,-0.02
+Estados Unidos,Internacionalismo y Tercer Mundo,-0.021
+Ciencia y biotecnología,Iraq / Posada Carriles,-0.021
+Imperialismo / Yanqui,Azúcar y zafra,-0.021
+Capitalismo y neoliberalismo,Patria y soberanía,-0.022
+Ciencia y biotecnología,Consignas (Patria/Socialismo o Muerte),-0.022
+Juventud y estudiantes,"Religión, Iglesia y Papa",-0.022
+Bloqueo / Embargo,Ciencia y biotecnología,-0.022
+Capitalismo y neoliberalismo,Salud y medicina,-0.023
+Consignas (Patria/Socialismo o Muerte),Iraq / Posada Carriles,-0.023
+Socialismo y comunismo,Globalización,-0.023
+Bloqueo / Embargo,Salud y medicina,-0.023
+Socialismo y comunismo,Azúcar y zafra,-0.024
+Salud y medicina,Consignas (Patria/Socialismo o Muerte),-0.024
+Período Especial y energía,Salud y medicina,-0.024
+URSS y campo socialista,Iraq / Posada Carriles,-0.024
+"Religión, Iglesia y Papa",Chávez / ALBA,-0.024
+Revolución,"Religión, Iglesia y Papa",-0.025
+Paz y desarme nuclear,Batalla de Ideas,-0.025
+Juventud y estudiantes,Chávez / ALBA,-0.025
+Terrorismo y exilio/Miami,Chávez / ALBA,-0.026
+América Latina y Caribe,Batalla de Ideas,-0.026
+Período Especial y energía,"Religión, Iglesia y Papa",-0.026
+Socialismo y comunismo,Deuda externa y FMI/BM,-0.027
+Capitalismo y neoliberalismo,Batalla de Ideas,-0.027
+URSS y campo socialista,Turismo y divisas,-0.027
+Ciencia y biotecnología,Compañeros / Comrades,-0.027
+Período Especial y energía,Globalización,-0.027
+Bloqueo / Embargo,Chávez / ALBA,-0.028
+Trabajo y clase obrera,Batalla de Ideas,-0.028
+Socialismo y comunismo,Reforma agraria y campo,-0.028
+Libertad,Chávez / ALBA,-0.028
+Libertad,URSS y campo socialista,-0.03
+Libertad,Mujeres,-0.03
+Democracia,Batalla de Ideas,-0.03
+Ciencia y biotecnología,Derechos humanos,-0.031
+América Latina y Caribe,Mujeres,-0.031
+Libertad,Batalla de Ideas,-0.031
+Patria y soberanía,Globalización,-0.032
+Azúcar y zafra,"Religión, Iglesia y Papa",-0.032
+Socialismo y comunismo,Batalla de Ideas,-0.033
+Imperialismo / Yanqui,Chávez / ALBA,-0.033
+"Defensa, armas y guerra",Batalla de Ideas,-0.033
+"Defensa, armas y guerra",Compañeros / Comrades,-0.034
+Paz y desarme nuclear,Compañeros / Comrades,-0.034
+Democracia,Período Especial y energía,-0.034
+Imperialismo / Yanqui,Juventud y estudiantes,-0.034
+Período Especial y energía,Derechos humanos,-0.035
+URSS y campo socialista,"Religión, Iglesia y Papa",-0.037
+Educación y escuelas,Chávez / ALBA,-0.037
+Consignas (Patria/Socialismo o Muerte),Globalización,-0.038
+URSS y campo socialista,Globalización,-0.039
+Salud y medicina,Medio ambiente y clima,-0.039
+URSS y campo socialista,Chávez / ALBA,-0.04
+Compañeros / Comrades,Derechos humanos,-0.04
+Capitalismo y neoliberalismo,"Religión, Iglesia y Papa",-0.041
+Consignas (Patria/Socialismo o Muerte),"Religión, Iglesia y Papa",-0.041
+Paz y desarme nuclear,Consignas (Patria/Socialismo o Muerte),-0.041
+URSS y campo socialista,Medio ambiente y clima,-0.041
+Patria y soberanía,Deuda externa y FMI/BM,-0.042
+Revolución,Azúcar y zafra,-0.042
+Capitalismo y neoliberalismo,Pueblo y masas,-0.042
+URSS y campo socialista,América Latina y Caribe,-0.042
+Estados Unidos,Consignas (Patria/Socialismo o Muerte),-0.043
+Mujeres,Chávez / ALBA,-0.043
+Internacionalismo y Tercer Mundo,Período Especial y energía,-0.043
+Deuda externa y FMI/BM,Salud y medicina,-0.043
+URSS y campo socialista,Batalla de Ideas,-0.043
+Período Especial y energía,Mujeres,-0.044
+Internacionalismo y Tercer Mundo,Iraq / Posada Carriles,-0.044
+Reforma agraria y campo,Consignas (Patria/Socialismo o Muerte),-0.044
+Patria y soberanía,"Religión, Iglesia y Papa",-0.044
+Trabajo y clase obrera,Período Especial y energía,-0.045
+URSS y campo socialista,Mujeres,-0.045
+Deuda externa y FMI/BM,Terrorismo y exilio/Miami,-0.045
+Internacionalismo y Tercer Mundo,"Religión, Iglesia y Papa",-0.046
+Salud y medicina,Compañeros / Comrades,-0.047
+Democracia,Reforma agraria y campo,-0.047
+Educación y escuelas,Globalización,-0.047
+Imperialismo / Yanqui,"Religión, Iglesia y Papa",-0.048
+Imperialismo / Yanqui,Período Especial y energía,-0.049
+Pueblo y masas,Globalización,-0.049
+Socialismo y comunismo,América Latina y Caribe,-0.049
+Compañeros / Comrades,"Religión, Iglesia y Papa",-0.05
+Azúcar y zafra,Globalización,-0.05
+Educación y escuelas,Derechos humanos,-0.051
+Turismo y divisas,Mujeres,-0.051
+Revolución,Bloqueo / Embargo,-0.051
+Educación y escuelas,"Religión, Iglesia y Papa",-0.052
+Bloqueo / Embargo,Compañeros / Comrades,-0.052
+Estados Unidos,Salud y medicina,-0.052
+Juventud y estudiantes,Iraq / Posada Carriles,-0.053
+Socialismo y comunismo,Educación y escuelas,-0.053
+Capitalismo y neoliberalismo,Libertad,-0.053
+Juventud y estudiantes,Terrorismo y exilio/Miami,-0.054
+Reforma agraria y campo,"Defensa, armas y guerra",-0.054
+Reforma agraria y campo,Batalla de Ideas,-0.054
+Internacionalismo y Tercer Mundo,Turismo y divisas,-0.054
+Libertad,Compañeros / Comrades,-0.054
+URSS y campo socialista,Reforma agraria y campo,-0.054
+Azúcar y zafra,Chávez / ALBA,-0.054
+Trabajo y clase obrera,"Religión, Iglesia y Papa",-0.055
+Capitalismo y neoliberalismo,Reforma agraria y campo,-0.056
+Estados Unidos,Mujeres,-0.057
+Democracia,Juventud y estudiantes,-0.057
+Patria y soberanía,Educación y escuelas,-0.057
+Capitalismo y neoliberalismo,Iraq / Posada Carriles,-0.057
+Consignas (Patria/Socialismo o Muerte),Medio ambiente y clima,-0.058
+Juventud y estudiantes,Globalización,-0.058
+Capitalismo y neoliberalismo,Estados Unidos,-0.058
+Socialismo y comunismo,Chávez / ALBA,-0.059
+Azúcar y zafra,Batalla de Ideas,-0.061
+Compañeros / Comrades,Batalla de Ideas,-0.062
+Pueblo y masas,"Religión, Iglesia y Papa",-0.062
+Trabajo y clase obrera,Turismo y divisas,-0.063
+Trabajo y clase obrera,Ciencia y biotecnología,-0.063
+Trabajo y clase obrera,Salud y medicina,-0.063
+Revolución,Batalla de Ideas,-0.064
+Democracia,Compañeros / Comrades,-0.064
+Azúcar y zafra,Derechos humanos,-0.064
+Reforma agraria y campo,Chávez / ALBA,-0.064
+Internacionalismo y Tercer Mundo,Ciencia y biotecnología,-0.064
+Reforma agraria y campo,Globalización,-0.065
+Azúcar y zafra,Deuda externa y FMI/BM,-0.065
+Socialismo y comunismo,Medio ambiente y clima,-0.066
+América Latina y Caribe,Juventud y estudiantes,-0.067
+Turismo y divisas,Consignas (Patria/Socialismo o Muerte),-0.067
+Libertad,Turismo y divisas,-0.067
+Juventud y estudiantes,Derechos humanos,-0.067
+Reforma agraria y campo,Derechos humanos,-0.068
+América Latina y Caribe,Consignas (Patria/Socialismo o Muerte),-0.068
+Ciencia y biotecnología,Terrorismo y exilio/Miami,-0.069
+Azúcar y zafra,Salud y medicina,-0.069
+Reforma agraria y campo,Período Especial y energía,-0.07
+Período Especial y energía,"Defensa, armas y guerra",-0.071
+Azúcar y zafra,Iraq / Posada Carriles,-0.071
+Reforma agraria y campo,Medio ambiente y clima,-0.071
+Imperialismo / Yanqui,Deuda externa y FMI/BM,-0.072
+Período Especial y energía,Terrorismo y exilio/Miami,-0.072
+Deuda externa y FMI/BM,Compañeros / Comrades,-0.073
+Reforma agraria y campo,Salud y medicina,-0.073
+Juventud y estudiantes,Pueblo y masas,-0.073
+Imperialismo / Yanqui,Batalla de Ideas,-0.074
+Internacionalismo y Tercer Mundo,Juventud y estudiantes,-0.074
+Patria y soberanía,Medio ambiente y clima,-0.074
+URSS y campo socialista,Terrorismo y exilio/Miami,-0.075
+Capitalismo y neoliberalismo,Educación y escuelas,-0.075
+Imperialismo / Yanqui,Iraq / Posada Carriles,-0.077
+Revolución,América Latina y Caribe,-0.078
+Libertad,Juventud y estudiantes,-0.078
+Imperialismo / Yanqui,Globalización,-0.08
+Socialismo y comunismo,Terrorismo y exilio/Miami,-0.081
+Reforma agraria y campo,Iraq / Posada Carriles,-0.082
+Terrorismo y exilio/Miami,Compañeros / Comrades,-0.083
+Azúcar y zafra,Educación y escuelas,-0.083
+Reforma agraria y campo,Ciencia y biotecnología,-0.083
+Salud y medicina,Paz y desarme nuclear,-0.083
+Pueblo y masas,Iraq / Posada Carriles,-0.083
+Democracia,Salud y medicina,-0.083
+Libertad,Período Especial y energía,-0.085
+Deuda externa y FMI/BM,Consignas (Patria/Socialismo o Muerte),-0.085
+Juventud y estudiantes,Medio ambiente y clima,-0.085
+Democracia,Ciencia y biotecnología,-0.085
+Socialismo y comunismo,Iraq / Posada Carriles,-0.086
+URSS y campo socialista,Salud y medicina,-0.086
+Educación y escuelas,Iraq / Posada Carriles,-0.086
+Pueblo y masas,Batalla de Ideas,-0.086
+Salud y medicina,Terrorismo y exilio/Miami,-0.087
+Socialismo y comunismo,Turismo y divisas,-0.087
+Compañeros / Comrades,Chávez / ALBA,-0.087
+Educación y escuelas,Medio ambiente y clima,-0.088
+Reforma agraria y campo,Terrorismo y exilio/Miami,-0.088
+Reforma agraria y campo,Turismo y divisas,-0.088
+Revolución,Terrorismo y exilio/Miami,-0.089
+Socialismo y comunismo,Salud y medicina,-0.089
+Período Especial y energía,Juventud y estudiantes,-0.089
+Socialismo y comunismo,Estados Unidos,-0.09
+Patria y soberanía,Trabajo y clase obrera,-0.09
+Estados Unidos,Pueblo y masas,-0.09
+Bloqueo / Embargo,Reforma agraria y campo,-0.091
+URSS y campo socialista,Juventud y estudiantes,-0.091
+Turismo y divisas,"Defensa, armas y guerra",-0.094
+Compañeros / Comrades,Globalización,-0.094
+Trabajo y clase obrera,Globalización,-0.095
+Azúcar y zafra,Juventud y estudiantes,-0.095
+Democracia,Azúcar y zafra,-0.096
+Libertad,Salud y medicina,-0.097
+Trabajo y clase obrera,Chávez / ALBA,-0.097
+Período Especial y energía,Compañeros / Comrades,-0.098
+Patria y soberanía,Período Especial y energía,-0.099
+Reforma agraria y campo,Deuda externa y FMI/BM,-0.099
+Compañeros / Comrades,Iraq / Posada Carriles,-0.1
+Ciencia y biotecnología,"Defensa, armas y guerra",-0.101
+Libertad,Azúcar y zafra,-0.101
+Revolución,Paz y desarme nuclear,-0.102
+Imperialismo / Yanqui,Medio ambiente y clima,-0.103
+Período Especial y energía,Educación y escuelas,-0.103
+Bloqueo / Embargo,Juventud y estudiantes,-0.103
+Bloqueo / Embargo,Educación y escuelas,-0.104
+Internacionalismo y Tercer Mundo,Azúcar y zafra,-0.105
+América Latina y Caribe,Azúcar y zafra,-0.105
+Azúcar y zafra,Paz y desarme nuclear,-0.105
+Democracia,Trabajo y clase obrera,-0.106
+Azúcar y zafra,Terrorismo y exilio/Miami,-0.107
+Deuda externa y FMI/BM,Educación y escuelas,-0.108
+Trabajo y clase obrera,Derechos humanos,-0.109
+Libertad,Educación y escuelas,-0.109
+Democracia,Educación y escuelas,-0.109
+Revolución,Chávez / ALBA,-0.11
+Libertad,Trabajo y clase obrera,-0.111
+Azúcar y zafra,Pueblo y masas,-0.111
+Capitalismo y neoliberalismo,Terrorismo y exilio/Miami,-0.111
+Imperialismo / Yanqui,Educación y escuelas,-0.112
+América Latina y Caribe,Educación y escuelas,-0.115
+Juventud y estudiantes,Paz y desarme nuclear,-0.116
+URSS y campo socialista,Educación y escuelas,-0.118
+Turismo y divisas,Educación y escuelas,-0.118
+Deuda externa y FMI/BM,Pueblo y masas,-0.119
+Educación y escuelas,Terrorismo y exilio/Miami,-0.119
+Revolución,Globalización,-0.12
+Internacionalismo y Tercer Mundo,Educación y escuelas,-0.121
+Patria y soberanía,Salud y medicina,-0.121
+Pueblo y masas,Medio ambiente y clima,-0.121
+Trabajo y clase obrera,Iraq / Posada Carriles,-0.123
+Reforma agraria y campo,Paz y desarme nuclear,-0.124
+Libertad,Ciencia y biotecnología,-0.125
+Patria y soberanía,Turismo y divisas,-0.126
+Deuda externa y FMI/BM,Juventud y estudiantes,-0.127
+Revolución,Período Especial y energía,-0.128
+Período Especial y energía,Pueblo y masas,-0.128
+Turismo y divisas,Juventud y estudiantes,-0.131
+Revolución,Salud y medicina,-0.132
+Estados Unidos,Azúcar y zafra,-0.132
+Juventud y estudiantes,"Defensa, armas y guerra",-0.133
+Compañeros / Comrades,Medio ambiente y clima,-0.134
+Internacionalismo y Tercer Mundo,Trabajo y clase obrera,-0.135
+Imperialismo / Yanqui,Salud y medicina,-0.137
+Imperialismo / Yanqui,Ciencia y biotecnología,-0.137
+Internacionalismo y Tercer Mundo,Reforma agraria y campo,-0.137
+Imperialismo / Yanqui,Turismo y divisas,-0.138
+Patria y soberanía,Azúcar y zafra,-0.138
+Turismo y divisas,Compañeros / Comrades,-0.138
+Trabajo y clase obrera,Medio ambiente y clima,-0.139
+América Latina y Caribe,Reforma agraria y campo,-0.142
+Bloqueo / Embargo,Trabajo y clase obrera,-0.149
+Azúcar y zafra,"Defensa, armas y guerra",-0.15
+Patria y soberanía,Ciencia y biotecnología,-0.151
+Revolución,Iraq / Posada Carriles,-0.151
+Educación y escuelas,Paz y desarme nuclear,-0.154
+Salud y medicina,"Defensa, armas y guerra",-0.157
+Trabajo y clase obrera,Paz y desarme nuclear,-0.157
+Estados Unidos,Reforma agraria y campo,-0.163
+Estados Unidos,Juventud y estudiantes,-0.166
+Educación y escuelas,Pueblo y masas,-0.167
+Turismo y divisas,Pueblo y masas,-0.168
+Salud y medicina,Pueblo y masas,-0.169
+Trabajo y clase obrera,"Defensa, armas y guerra",-0.172
+América Latina y Caribe,Trabajo y clase obrera,-0.172
+Trabajo y clase obrera,Terrorismo y exilio/Miami,-0.172
+Trabajo y clase obrera,Deuda externa y FMI/BM,-0.173
+América Latina y Caribe,Compañeros / Comrades,-0.177
+Revolución,Medio ambiente y clima,-0.186
+Revolución,Ciencia y biotecnología,-0.189
+Educación y escuelas,"Defensa, armas y guerra",-0.206
+Estados Unidos,Educación y escuelas,-0.212
+Revolución,Deuda externa y FMI/BM,-0.213
+Revolución,Turismo y divisas,-0.221
+Estados Unidos,Compañeros / Comrades,-0.229
+Ciencia y biotecnología,Pueblo y masas,-0.232
+Revolución,Estados Unidos,-0.243
+Estados Unidos,Trabajo y clase obrera,-0.295

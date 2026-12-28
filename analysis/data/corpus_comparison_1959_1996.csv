@@ -1,0 +1,34 @@
+key,label,group,es_per10k_59_96,en_per10k_59_96,pearson_r_annual,en_speech_per10k,en_interview_per10k,interview_vs_speech_ratio
+revolucion,Revolución,Ideología,55.09,42.47,0.942,46.31,30.16,0.65
+socialismo_comunismo,Socialismo y comunismo,Ideología,14.66,17.11,0.785,17.39,16.2,0.93
+imperialismo,Imperialismo / Yanqui,Ideología,18.55,15.16,0.88,17.49,7.67,0.44
+capitalismo_neolib,Capitalismo y neoliberalismo,Ideología,5.4,5.67,0.739,5.54,6.06,1.09
+libertad,Libertad,Ideología,2.74,1.74,0.702,1.78,1.64,0.92
+democracia,Democracia,Ideología,2.33,2.76,0.866,2.36,4.05,1.72
+patria_soberania,Patria y soberanía,Ideología,12.3,7.87,0.88,8.6,5.55,0.65
+estados_unidos,Estados Unidos,Geopolítica,10.55,15.86,0.686,12.38,27.01,2.18
+bloqueo_embargo,Bloqueo / Embargo,Geopolítica,2.21,3.08,0.925,2.59,4.67,1.81
+urss_bloque_socialista,URSS y campo socialista,Geopolítica,7.66,11.2,0.759,10.15,14.56,1.43
+america_latina,América Latina y Caribe,Geopolítica,11.54,17.25,0.886,13.69,28.63,2.09
+internacionalismo_tercer_mundo,Internacionalismo y Tercer Mundo,Geopolítica,11.89,14.49,0.844,14.65,13.99,0.96
+reforma_agraria_campo,Reforma agraria y campo,Economía,17.57,14.39,0.758,16.19,8.61,0.53
+azucar_zafra,Azúcar y zafra,Economía,17.52,16.52,0.902,17.63,12.96,0.73
+trabajo_obreros,Trabajo y clase obrera,Economía,41.25,41.98,0.846,46.92,26.16,0.56
+deuda_fmi,Deuda externa y FMI/BM,Economía,1.85,3.43,0.966,1.86,8.45,4.54
+periodo_especial_energia,Período Especial y energía,Economía,8.03,9.34,0.947,9.68,8.28,0.86
+turismo_divisas,Turismo y divisas,Economía,6.44,5.56,0.747,5.16,6.81,1.32
+educacion,Educación y escuelas,Sociedad,35.15,36.35,0.721,41.16,20.91,0.51
+salud,Salud y medicina,Sociedad,17.96,20.46,0.813,20.99,18.75,0.89
+ciencia_tecnologia,Ciencia y biotecnología,Sociedad,7.88,9.7,0.781,10.47,7.23,0.69
+juventud,Juventud y estudiantes,Sociedad,19.05,16.76,0.838,18.43,11.39,0.62
+mujeres,Mujeres,Sociedad,5.75,5.38,0.916,5.94,3.58,0.6
+defensa_guerra,"Defensa, armas y guerra",Defensa,20.38,21.58,0.741,22.29,19.3,0.87
+paz_desarme,Paz y desarme nuclear,Defensa,3.8,4.82,0.651,4.72,5.12,1.08
+terrorismo_exilio,Terrorismo y exilio/Miami,Defensa,2.67,2.1,0.8,2.17,1.89,0.87
+pueblo_masas,Pueblo y masas,Movilización,57.83,55.66,0.811,57.52,49.67,0.86
+companeros,Compañeros / Comrades,Movilización,12.47,9.69,0.81,10.71,6.43,0.6
+consignas,Consignas (Patria/Socialismo o Muerte),Movilización,2.26,1.84,0.684,2.17,0.75,0.34
+globalizacion,Globalización,Agenda global,0.03,0.02,0.844,0.02,0.01,0.64
+medio_ambiente,Medio ambiente y clima,Agenda global,0.44,1.47,0.621,1.43,1.6,1.12
+derechos_humanos,Derechos humanos,Agenda global,0.32,0.41,0.633,0.25,0.93,3.72
+religion_iglesia,"Religión, Iglesia y Papa",Agenda global,2.08,2.22,0.139,1.42,4.78,3.37

@@ -9,6 +9,7 @@ begin
 broadcast
 chuckles
 cheers
+column
 continued
 continuing
 cubavision
@@ -31,6 +32,8 @@ moderator
 note
 omitted
 ovation
+page
+paragraph
 passage
 passages
 prolonged
@@ -44,6 +47,7 @@ report
 reporter
 reporters
 reports
+sentence
 shouts
 spanish
 standing
