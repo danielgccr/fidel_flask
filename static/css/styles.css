@@ -1,3 +1,17 @@
+.top-nav {
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    margin-bottom: 1.25em;
+    padding: .25em 0;
+}
+.brand-link {
+    text-decoration: none;
+    color: inherit;
+}
+.top-nav a.nav-active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 #results {
     background-color: #0172ad;
     color: #FFF;
@@ -88,8 +102,11 @@
 #plot {
     margin: 1em auto 1em auto;
     display: block;
-    max-width: 100%;
+    width: 100%;
     height: auto;
+    border-radius: 8px;
+    border: 1px solid #263244;
+    background-color: #161b24;
 }
 .titulo {
     text-overflow: ellipsis;
@@ -166,4 +183,141 @@
 .pagination-info {
     padding: 0 .75em;
     font-weight: bold;
+}
+
+/* Página /analisis */
+.analysis-header p,
+.muted {
+    color: var(--pico-muted-color);
+}
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    margin: 1em 0 1.5em 0;
+}
+.section-nav a {
+    font-size: .85em;
+    padding: .3em .7em;
+    border-radius: 999px;
+    border: 1px solid var(--pico-muted-border-color);
+    text-decoration: none;
+}
+.section-nav a:hover {
+    border-color: var(--pico-primary);
+}
+.kpi-grid {
+    margin: 1em 0 1.5em 0;
+}
+.figure-card {
+    margin: 1.25em 0;
+    padding: .75em;
+    border: 1px solid #263244;
+    border-radius: 8px;
+    background: #161b24;
+    text-align: center;
+}
+.figure-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+.figure-card figcaption {
+    margin-top: .5em;
+    font-size: .85em;
+    color: var(--pico-muted-color);
+}
+.figures-two-col {
+    margin-top: 1.5em;
+}
+.compact-table {
+    font-size: .9em;
+}
+.compact-table th,
+.compact-table td {
+    padding: .45em .6em;
+}
+.compact-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.peak-cell {
+    font-weight: 700;
+    background-color: rgba(1, 114, 173, 0.16);
+}
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4em;
+    margin: 1em 0;
+}
+.filter-btn {
+    width: auto;
+    margin: 0;
+    padding: .3em .75em;
+    font-size: .82em;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--pico-muted-border-color);
+    cursor: pointer;
+}
+.filter-btn.is-active,
+.filter-btn:hover {
+    background: #0172ad;
+    color: #FFF;
+    border-color: #0172ad;
+}
+.decade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1em;
+    margin-bottom: 1.5em;
+}
+.decade-card {
+    margin: 0;
+    padding: 1em;
+}
+.decade-card header {
+    margin: -1em -1em .75em -1em;
+    padding: .6em 1em;
+}
+.term-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35em;
+    margin-bottom: .75em;
+}
+.term-chip {
+    display: inline-block;
+    padding: .15em .55em;
+    border-radius: 4px;
+    font-size: .82em;
+    text-decoration: none;
+    background: rgba(1, 114, 173, 0.14);
+    border: 1px solid rgba(1, 114, 173, 0.3);
+}
+.term-chip:hover {
+    background: #0172ad;
+    color: #FFF;
+}
+.term-chip-en {
+    background: rgba(230, 126, 34, 0.14);
+    border-color: rgba(230, 126, 34, 0.3);
+}
+.bigram-list {
+    margin: 0;
+    line-height: 1.45;
+}
+.csv-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+}
+.csv-btn {
+    width: auto;
+    margin: 0;
+    padding: .35em .75em;
+    font-size: .82em;
 }

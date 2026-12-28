@@ -8,19 +8,93 @@ import re
 import sqlite3
 
 from dotenv import load_dotenv
-from flask import Flask, Response, abort, flash, redirect, render_template, request, url_for
+from flask import (
+    Flask,
+    Response,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
 from markupsafe import Markup, escape
-from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 import pandas as pd
+
+from nlp.concepts import CONCEPTS, KEY_FIGURES
+from nlp.plot_theme import (
+    ACCENT_CYAN,
+    ACCENT_GOLD,
+    BRAND_BLUE,
+    FIG_BG,
+    TEXT_PRIMARY,
+    create_dark_figure,
+    style_axes,
+)
 
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("FIDEL_DB_PATH", BASE_DIR / "discursos_fidel.sqlite"))
+ANALYSIS_DIR = BASE_DIR / "analysis"
+ANALYSIS_DATA_DIR = ANALYSIS_DIR / "data"
+ANALYSIS_FIGURES_DIR = ANALYSIS_DIR / "figures"
 PER_PAGE = 15
 CORPUS_START_YEAR = 1959
 CORPUS_END_YEAR = 2008
+
+CONCEPT_SEARCH_TERMS: dict[str, str] = {
+    "revolucion": "revolución",
+    "socialismo_comunismo": "socialismo",
+    "imperialismo": "imperialismo",
+    "capitalismo_neolib": "capitalismo",
+    "libertad": "libertad",
+    "democracia": "democracia",
+    "patria_soberania": "patria",
+    "estados_unidos": "Estados Unidos",
+    "bloqueo_embargo": "bloqueo",
+    "urss_bloque_socialista": "URSS",
+    "america_latina": "América Latina",
+    "internacionalismo_tercer_mundo": "Tercer Mundo",
+    "reforma_agraria_campo": "reforma agraria",
+    "azucar_zafra": "azúcar",
+    "trabajo_obreros": "trabajo",
+    "deuda_fmi": "deuda externa",
+    "periodo_especial_energia": "período especial",
+    "turismo_divisas": "turismo",
+    "educacion": "educación",
+    "salud": "salud",
+    "ciencia_tecnologia": "ciencia",
+    "juventud": "juventud",
+    "mujeres": "mujeres",
+    "defensa_guerra": "guerra",
+    "paz_desarme": "paz",
+    "terrorismo_exilio": "terrorismo",
+    "pueblo_masas": "pueblo",
+    "companeros": "compañeros",
+    "consignas": "Patria o Muerte",
+    "globalizacion": "globalización",
+    "medio_ambiente": "medio ambiente",
+    "derechos_humanos": "derechos humanos",
+    "religion_iglesia": "iglesia",
+    "batalla_de_ideas": "Batalla de Ideas",
+    "alba_chavez": "Chávez",
+    "iraq_posada": "Posada Carriles",
+    "kennedy": "Kennedy",
+    "nixon": "Nixon",
+    "carter": "Carter",
+    "reagan": "Reagan",
+    "clinton": "Clinton",
+    "bush": "Bush",
+    "marti": "Martí",
+    "che": "Che",
+    "lenin": "Lenin",
+    "gorbachov": "Gorbachov",
+    "allende": "Allende",
+    "chavez": "Chávez",
+}
 
 ACCENT_MAP = {
     "a": "[aáàäâ]",
@@ -117,25 +191,74 @@ def search_discursos(term: str) -> tuple[pd.DataFrame, re.Pattern[str]]:
 
 
 def render_mentions_plot(mentions_by_year: pd.Series, term: str) -> str:
-    """Genera el gráfico de menciones por año en base64 (PNG)."""
+    """Genera el gráfico de menciones por año en base64 (PNG) con estética oscura."""
     min_year = min(CORPUS_START_YEAR, int(mentions_by_year.index.min()))
     max_year = max(CORPUS_END_YEAR, int(mentions_by_year.index.max()))
     full_series = mentions_by_year.reindex(
         range(min_year, max_year + 1), fill_value=0
     )
 
-    fig = Figure(figsize=(12, 5))
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(12.5, 4.6), dpi=150)
     ax = fig.subplots()
-    ax.plot(full_series.index, full_series.values, marker="o", markersize=3)
-    ax.set_title(f"Menciones de «{term}» en los discursos de Fidel")
-    ax.set_xlabel("Año")
-    ax.set_ylabel("Menciones")
-    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.grid(True, linestyle="--", alpha=0.4)
+
+    xs = full_series.index.to_numpy()
+    ys = full_series.values
+
+    ax.fill_between(xs, ys, 0, color=BRAND_BLUE, alpha=0.24, zorder=2)
+    ax.plot(
+        xs,
+        ys,
+        color=ACCENT_CYAN,
+        linewidth=2.1,
+        marker="o",
+        markersize=4,
+        markerfacecolor=ACCENT_CYAN,
+        markeredgecolor=FIG_BG,
+        markeredgewidth=0.9,
+        zorder=3,
+    )
+
+    # Destacar el año pico con el dorado de la estrella de favoritos
+    peak_idx = int(ys.argmax())
+    peak_x, peak_y = int(xs[peak_idx]), int(ys[peak_idx])
+    if peak_y > 0:
+        ax.scatter(
+            [peak_x],
+            [peak_y],
+            color=ACCENT_GOLD,
+            edgecolor=FIG_BG,
+            linewidth=1.3,
+            s=64,
+            zorder=4,
+        )
+        x_offset = 10 if peak_x < (min_year + max_year) / 2 else -10
+        ha = "left" if x_offset > 0 else "right"
+        ax.annotate(
+            f"{peak_x}: {peak_y}",
+            xy=(peak_x, peak_y),
+            xytext=(x_offset, 4),
+            textcoords="offset points",
+            color=ACCENT_GOLD,
+            fontsize=8.8,
+            fontweight="bold",
+            ha=ha,
+            va="bottom",
+            zorder=5,
+        )
+
+    style_axes(
+        ax,
+        title=f"Menciones de «{term}» en los discursos de Fidel ({min_year}–{max_year})",
+        xlabel="Año",
+        ylabel="Menciones",
+        grid_axis="y",
+    )
+    ax.set_xlim(min_year - 0.8, max_year + 0.8)
+    ax.set_ylim(bottom=0, top=max(peak_y * 1.16, 1))
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
 
     buf = BytesIO()
-    fig.savefig(buf, format="png")
+    fig.savefig(buf, format="png", facecolor=FIG_BG)
     return base64.b64encode(buf.getbuffer()).decode("ascii")
 
 
@@ -251,3 +374,168 @@ def export_results(term: str):
             "Content-Disposition": f'attachment; filename="discursos_{slug}.csv"'
         },
     )
+
+
+def load_analysis_context() -> dict | None:
+    """Carga los CSVs generados por nlp/analyze.py para la vista /analisis."""
+    required = [
+        "concepts_by_decade_es.csv",
+        "concepts_by_decade_en.csv",
+        "corpus_comparison_1959_1996.csv",
+        "bloqueo_vs_embargo.csv",
+        "cooccurrence_es.csv",
+        "distinctive_unigrams_es.csv",
+        "distinctive_bigrams_es.csv",
+        "distinctive_unigrams_en.csv",
+        "distinctive_bigrams_en.csv",
+    ]
+    if not all((ANALYSIS_DATA_DIR / name).exists() for name in required):
+        return None
+
+    dec_es = pd.read_csv(ANALYSIS_DATA_DIR / "concepts_by_decade_es.csv")
+    dec_en = pd.read_csv(ANALYSIS_DATA_DIR / "concepts_by_decade_en.csv")
+    comp_df = pd.read_csv(ANALYSIS_DATA_DIR / "corpus_comparison_1959_1996.csv")
+    bloq_df = pd.read_csv(ANALYSIS_DATA_DIR / "bloqueo_vs_embargo.csv")
+    cooc_df = pd.read_csv(ANALYSIS_DATA_DIR / "cooccurrence_es.csv")
+    uni_es = pd.read_csv(ANALYSIS_DATA_DIR / "distinctive_unigrams_es.csv")
+    bi_es = pd.read_csv(ANALYSIS_DATA_DIR / "distinctive_bigrams_es.csv")
+    uni_en = pd.read_csv(ANALYSIS_DATA_DIR / "distinctive_unigrams_en.csv")
+    bi_en = pd.read_csv(ANALYSIS_DATA_DIR / "distinctive_bigrams_en.csv")
+
+    decades_es = dec_es["decade"].tolist()
+    decades_en = dec_en["decade"].tolist()
+
+    concept_rows = []
+    groups: list[str] = []
+    for c in CONCEPTS:
+        if c.group not in groups:
+            groups.append(c.group)
+        vals = [
+            float(dec_es.loc[dec_es["decade"] == d, f"{c.key}_per10k"].iloc[0])
+            for d in decades_es
+        ]
+        peak_idx = max(range(len(vals)), key=lambda i: vals[i])
+        concept_rows.append(
+            {
+                "key": c.key,
+                "label": c.label,
+                "group": c.group,
+                "rates": vals,
+                "peak_idx": peak_idx,
+                "peak_decade": decades_es[peak_idx],
+                "search_term": CONCEPT_SEARCH_TERMS.get(c.key, c.label),
+            }
+        )
+
+    figure_rows = []
+    for f in KEY_FIGURES:
+        cnts = [
+            int(dec_es.loc[dec_es["decade"] == d, f"{f.key}_count"].iloc[0])
+            for d in decades_es
+        ]
+        peak_idx = max(range(len(cnts)), key=lambda i: cnts[i])
+        figure_rows.append(
+            {
+                "label": f.label,
+                "group": f.group,
+                "counts": cnts,
+                "total": sum(cnts),
+                "peak_idx": peak_idx,
+                "search_term": CONCEPT_SEARCH_TERMS.get(f.key, f.label),
+            }
+        )
+
+    comp_rows = []
+    for r in comp_df.sort_values("interview_vs_speech_ratio", ascending=False).itertuples(index=False):
+        comp_rows.append(
+            {
+                "label": r.label,
+                "group": r.group,
+                "search_term": CONCEPT_SEARCH_TERMS.get(r.key, r.label),
+                "es_rate": r.es_per10k_59_96,
+                "en_rate": r.en_per10k_59_96,
+                "corr_r": None if pd.isna(r.pearson_r_annual) else float(r.pearson_r_annual),
+                "en_speech": r.en_speech_per10k,
+                "en_interview": r.en_interview_per10k,
+                "iv_ratio": None if pd.isna(r.interview_vs_speech_ratio) else float(r.interview_vs_speech_ratio),
+            }
+        )
+
+    bloq_rows = []
+    for r in bloq_df.itertuples(index=False):
+        bloq_rows.append(
+            {
+                "decade": r.decade,
+                "es_bloqueo": int(r.es_bloqueo),
+                "es_embargo": int(r.es_embargo),
+                "es_pct_bloqueo": float(r.es_pct_bloqueo),
+                "en_blockade": None if pd.isna(r.en_blockade) else int(r.en_blockade),
+                "en_embargo": None if pd.isna(r.en_embargo) else int(r.en_embargo),
+                "en_pct_blockade": None if pd.isna(r.en_pct_blockade) else float(r.en_pct_blockade),
+            }
+        )
+
+    def pack_distinctive(decades: list[str], u_df: pd.DataFrame, b_df: pd.DataFrame) -> list[dict]:
+        packed = []
+        for dec in decades:
+            packed.append(
+                {
+                    "decade": dec,
+                    "unigrams": u_df[u_df["decade"] == dec].head(12)["term"].tolist(),
+                    "bigrams": b_df[b_df["decade"] == dec].head(8)["term"].tolist(),
+                }
+            )
+        return packed
+
+    csv_files = sorted(p.name for p in ANALYSIS_DATA_DIR.glob("*.csv"))
+
+    return {
+        "kpis": {
+            "es_docs": int(dec_es["n_docs"].sum()),
+            "en_docs": int(dec_en["n_docs"].sum()),
+            "total_words_m": round(
+                (int(dec_es["total_words"].sum()) + int(dec_en["total_words"].sum())) / 1_000_000,
+                1,
+            ),
+            "n_concepts": len(CONCEPTS),
+            "n_figures": len(KEY_FIGURES),
+        },
+        "decades_es": decades_es,
+        "decades_en": decades_en,
+        "stylo_es": dec_es.to_dict(orient="records"),
+        "stylo_en": dec_en.to_dict(orient="records"),
+        "groups": groups,
+        "concepts": concept_rows,
+        "figures_table": figure_rows,
+        "comparison": comp_rows,
+        "bloqueo": bloq_rows,
+        "distinctive_es": pack_distinctive(decades_es, uni_es, bi_es),
+        "distinctive_en": pack_distinctive(decades_en, uni_en, bi_en),
+        "cooccurrences": cooc_df.head(15).to_dict(orient="records"),
+        "csv_files": csv_files,
+    }
+
+
+@app.route("/analisis", methods=["GET"])
+@app.route("/analisis/", methods=["GET"])
+def analisis():
+    ctx = load_analysis_context()
+    return render_template(
+        "analisis.html",
+        title="Análisis NLP por décadas · Ecos de Birán",
+        analysis=ctx,
+    )
+
+
+@app.route("/analisis/figures/<path:filename>", methods=["GET"])
+def analysis_figure(filename: str):
+    if not filename.endswith(".png"):
+        abort(404)
+    return send_from_directory(ANALYSIS_FIGURES_DIR, filename)
+
+
+@app.route("/analisis/data/<path:filename>", methods=["GET"])
+def analysis_csv(filename: str):
+    if not filename.endswith(".csv"):
+        abort(404)
+    return send_from_directory(ANALYSIS_DATA_DIR, filename, as_attachment=True)

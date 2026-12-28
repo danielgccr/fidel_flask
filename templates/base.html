@@ -5,14 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='css/styles.css') }}">
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
     <div class="container">
+        <nav class="top-nav" aria-label="Navegación principal">
+            <ul>
+                <li>
+                    <a href="{{ url_for('index') }}" class="brand-link">
+                        <i class="fa-solid fa-hurricane" aria-hidden="true"></i>
+                        <strong>Ecos de Birán</strong>
+                    </a>
+                </li>
+            </ul>
+            <ul>
+                <li>
+                    <a href="{{ url_for('index') }}" {% if request.endpoint in ('index', 'results') %}aria-current="page" class="nav-active"{% endif %}>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscador
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('analisis') }}" {% if request.endpoint == 'analisis' %}aria-current="page" class="nav-active"{% endif %}>
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Análisis NLP
+                    </a>
+                </li>
+            </ul>
+        </nav>
         {% block content %}{% endblock %}
     </div>
 </body>

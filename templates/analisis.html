@@ -1,0 +1,405 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="analysis-header">
+    <h1>Análisis NLP longitudinal (1959–2008)</h1>
+    <p>
+        Evolución por décadas del vocabulario y los grandes ejes temáticos de Fidel Castro,
+        contrastando el corpus oficial en español (<code>cuba.cu</code>, 1959–2008) con el
+        archivo en inglés de <code>LANIC/FBIS</code> (1959–1996, discursos y entrevistas directas).
+    </p>
+</header>
+
+{% if not analysis %}
+<article>
+    <h2>Datos de análisis no generados</h2>
+    <p>Todavía no se han generado los ficheros de <code>analysis/</code>. Ejecuta en la terminal:</p>
+    <pre><code>uv run python -m nlp.analyze</code></pre>
+    <p>y vuelve a recargar esta página.</p>
+</article>
+{% else %}
+
+<nav class="section-nav" aria-label="Secciones del análisis">
+    <a href="#cobertura">Cobertura</a>
+    <a href="#conceptos">Conceptos por década</a>
+    <a href="#contraste">Contraste ES vs EN</a>
+    <a href="#figuras">Presidentes y figuras</a>
+    <a href="#distintivo">Léxico distintivo</a>
+    <a href="#coocurrencias">Co-ocurrencias</a>
+    <a href="#datos">Descargar CSVs</a>
+</nav>
+
+<div class="grid kpi-grid">
+    <div class="data column">
+        {{ "{:,}".format(analysis.kpis.es_docs).replace(",", ".") }} <br/>
+        <span class="info-small">discursos ES (1959–2008)</span>
+    </div>
+    <div class="data column">
+        {{ "{:,}".format(analysis.kpis.en_docs).replace(",", ".") }} <br/>
+        <span class="info-small">directos EN (1959–1996)</span>
+    </div>
+    <div class="data column">
+        {{ analysis.kpis.total_words_m }} M <br/>
+        <span class="info-small">palabras analizadas</span>
+    </div>
+    <div class="data column">
+        {{ analysis.kpis.n_concepts }} + {{ analysis.kpis.n_figures }} <br/>
+        <span class="info-small">conceptos y figuras clave</span>
+    </div>
+</div>
+
+<hr/>
+
+<section id="cobertura">
+    <h2>1. Cobertura y evolución estilométrica</h2>
+    <figure class="figure-card">
+        <a href="{{ url_for('analysis_figure', filename='01_corpus_coverage_es_vs_en.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('analysis_figure', filename='01_corpus_coverage_es_vs_en.png') }}" alt="Cobertura anual comparada ES vs EN" loading="lazy"/>
+        </a>
+        <figcaption>Volumen anual de texto (KB) en español (<code>cuba.cu</code>) frente a discursos y entrevistas en inglés (<code>LANIC/FBIS</code>, corte 1996).</figcaption>
+    </figure>
+
+    <div class="grid">
+        <div>
+            <h3>Español (<code>cuba.cu</code>, 1959–2008)</h3>
+            <div class="overflow-auto">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th>Década</th>
+                            <th class="num">Discursos</th>
+                            <th class="num">Palabras</th>
+                            <th class="num">Mediana</th>
+                            <th class="num">Vocab. / 50k</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in analysis.stylo_es %}
+                        <tr>
+                            <td><strong>{{ row.decade }}</strong></td>
+                            <td class="num">{{ row.n_docs }}</td>
+                            <td class="num">{{ "{:,}".format(row.total_words).replace(",", ".") }}</td>
+                            <td class="num">{{ "{:,.0f}".format(row.median_words_per_doc).replace(",", ".") }}</td>
+                            <td class="num">{{ "{:,}".format(row.vocab_per_50k_content).replace(",", ".") }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div>
+            <h3>Inglés directo (<code>LANIC/FBIS</code>, 1959–1996)</h3>
+            <div class="overflow-auto">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th>Década</th>
+                            <th class="num">Docs</th>
+                            <th class="num">Palabras</th>
+                            <th class="num">Mediana</th>
+                            <th class="num">Vocab. / 50k</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in analysis.stylo_en %}
+                        <tr>
+                            <td><strong>{{ row.decade }}</strong></td>
+                            <td class="num">{{ row.n_docs }}</td>
+                            <td class="num">{{ "{:,}".format(row.total_words).replace(",", ".") }}</td>
+                            <td class="num">{{ "{:,.0f}".format(row.median_words_per_doc).replace(",", ".") }}</td>
+                            <td class="num">{{ "{:,}".format(row.vocab_per_50k_content).replace(",", ".") }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr/>
+
+<section id="conceptos">
+    <h2>2. Conceptos de interés por década (español)</h2>
+    <p class="muted">
+        Frecuencias normalizadas por cada <strong>10.000 palabras</strong>. Haz clic en cualquier concepto para buscarlo directamente en los discursos.
+    </p>
+
+    <figure class="figure-card">
+        <a href="{{ url_for('analysis_figure', filename='02_concepts_heatmap_es.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('analysis_figure', filename='02_concepts_heatmap_es.png') }}" alt="Mapa de calor de conceptos por década" loading="lazy"/>
+        </a>
+        <figcaption>Mapa de calor de los 36 conceptos por década en español (color normalizado al pico relativo de cada fila).</figcaption>
+    </figure>
+
+    <div class="filter-pills" id="group-filters" role="group" aria-label="Filtrar conceptos por bloque">
+        <button type="button" class="filter-btn is-active" data-group="all">Todos ({{ analysis.concepts|length }})</button>
+        {% for g in analysis.groups %}
+        <button type="button" class="filter-btn" data-group="{{ g }}">{{ g }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="overflow-auto">
+        <table class="compact-table" id="concepts-table">
+            <thead>
+                <tr>
+                    <th>Bloque</th>
+                    <th>Concepto</th>
+                    {% for dec in analysis.decades_es %}
+                    <th class="num">{{ dec }}</th>
+                    {% endfor %}
+                    <th>Pico</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in analysis.concepts %}
+                <tr data-group="{{ c.group }}">
+                    <td><small>{{ c.group }}</small></td>
+                    <td>
+                        <a href="{{ url_for('results', term=c.search_term) }}" title="Buscar «{{ c.search_term }}» en los discursos">
+                            {{ c.label }}
+                        </a>
+                    </td>
+                    {% for v in c.rates %}
+                    <td class="num {% if loop.index0 == c.peak_idx %}peak-cell{% endif %}">{{ "%.1f"|format(v) }}</td>
+                    {% endfor %}
+                    <td><strong>{{ c.peak_decade }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid figures-two-col">
+        <figure class="figure-card">
+            <a href="{{ url_for('analysis_figure', filename='03_ideology_geopolitics_trends_es.png') }}" target="_blank" rel="noopener">
+                <img src="{{ url_for('analysis_figure', filename='03_ideology_geopolitics_trends_es.png') }}" alt="Evolución ideológica y geopolítica" loading="lazy"/>
+            </a>
+            <figcaption>Evolución anual (media móvil 3 años) de los ejes ideológico y geopolítico.</figcaption>
+        </figure>
+        <figure class="figure-card">
+            <a href="{{ url_for('analysis_figure', filename='04_economy_society_trends_es.png') }}" target="_blank" rel="noopener">
+                <img src="{{ url_for('analysis_figure', filename='04_economy_society_trends_es.png') }}" alt="Ciclos económicos y estado social" loading="lazy"/>
+            </a>
+            <figcaption>Ciclos económicos, estado social, ciencia y agenda tardía (1959–2008).</figcaption>
+        </figure>
+    </div>
+</section>
+
+<hr/>
+
+<section id="contraste">
+    <h2>3. Contraste Español (<code>cuba.cu</code>) vs Inglés (<code>LANIC/FBIS</code>), 1959–1996</h2>
+    <p class="muted">
+        Correlación anual de Pearson (<em>r</em>) entre ambos corpus y efecto del género <code>interview</code> frente a <code>speech</code> en inglés.
+    </p>
+
+    <figure class="figure-card">
+        <a href="{{ url_for('analysis_figure', filename='05_es_vs_en_comparison_1959_1996.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('analysis_figure', filename='05_es_vs_en_comparison_1959_1996.png') }}" alt="Contraste temporal ES vs EN 1959-1996" loading="lazy"/>
+        </a>
+        <figcaption>Series anuales suavizadas (1959–1996) comparando <code>cuba.cu</code> y <code>LANIC/FBIS</code> en 6 ejes clave.</figcaption>
+    </figure>
+
+    <div class="overflow-auto">
+        <table class="compact-table">
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th class="num">ES /10k</th>
+                    <th class="num">EN /10k</th>
+                    <th class="num">Corr. <em>r</em></th>
+                    <th class="num">EN <code>speech</code></th>
+                    <th class="num">EN <code>interview</code></th>
+                    <th class="num">Ratio entr./disc.</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in analysis.comparison %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('results', term=r.search_term) }}">{{ r.label }}</a>
+                    </td>
+                    <td class="num">{{ "%.1f"|format(r.es_rate) }}</td>
+                    <td class="num">{{ "%.1f"|format(r.en_rate) }}</td>
+                    <td class="num">{% if r.corr_r is not none %}{{ "%.2f"|format(r.corr_r) }}{% else %}—{% endif %}</td>
+                    <td class="num">{{ "%.1f"|format(r.en_speech) }}</td>
+                    <td class="num">{{ "%.1f"|format(r.en_interview) }}</td>
+                    <td class="num {% if r.iv_ratio is not none and r.iv_ratio >= 1.7 %}peak-cell{% endif %}">
+                        {% if r.iv_ratio is not none %}{{ "%.2f"|format(r.iv_ratio) }}x{% else %}—{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Sesgo de traducción: <em>bloqueo</em> (ES) vs <em>blockade / embargo</em> (EN)</h3>
+    <p class="muted">Excluyendo la locución española <em>«sin embargo»</em>.</p>
+    <div class="overflow-auto">
+        <table class="compact-table">
+            <thead>
+                <tr>
+                    <th>Década</th>
+                    <th class="num">ES <code>bloqueo</code></th>
+                    <th class="num">ES <code>embargo</code></th>
+                    <th class="num">% <code>bloqueo</code> (ES)</th>
+                    <th class="num">EN <code>blockade</code></th>
+                    <th class="num">EN <code>embargo</code></th>
+                    <th class="num">% <code>blockade</code> (EN)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in analysis.bloqueo %}
+                <tr>
+                    <td><strong>{{ r.decade }}</strong></td>
+                    <td class="num">{{ r.es_bloqueo }}</td>
+                    <td class="num">{{ r.es_embargo }}</td>
+                    <td class="num">{{ "%.1f"|format(r.es_pct_bloqueo) }} %</td>
+                    <td class="num">{% if r.en_blockade is not none %}{{ r.en_blockade }}{% else %}—{% endif %}</td>
+                    <td class="num">{% if r.en_embargo is not none %}{{ r.en_embargo }}{% else %}—{% endif %}</td>
+                    <td class="num">{% if r.en_pct_blockade is not none %}{{ "%.1f"|format(r.en_pct_blockade) }} %{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<hr/>
+
+<section id="figuras">
+    <h2>4. Presidentes de EE. UU. y figuras históricas</h2>
+    <figure class="figure-card">
+        <a href="{{ url_for('analysis_figure', filename='06_us_presidents_and_figures_es.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('analysis_figure', filename='06_us_presidents_and_figures_es.png') }}" alt="Menciones anuales de presidentes de EE. UU. y figuras históricas" loading="lazy"/>
+        </a>
+        <figcaption>Menciones absolutas por año en el corpus español (1959–2008).</figcaption>
+    </figure>
+
+    <div class="overflow-auto">
+        <table class="compact-table">
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Figura</th>
+                    {% for dec in analysis.decades_es %}
+                    <th class="num">{{ dec }}</th>
+                    {% endfor %}
+                    <th class="num">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in analysis.figures_table %}
+                <tr>
+                    <td><small>{{ f.group }}</small></td>
+                    <td>
+                        <a href="{{ url_for('results', term=f.search_term) }}">{{ f.label }}</a>
+                    </td>
+                    {% for cnt in f.counts %}
+                    <td class="num {% if loop.index0 == f.peak_idx and cnt > 0 %}peak-cell{% endif %}">{{ cnt }}</td>
+                    {% endfor %}
+                    <td class="num"><strong>{{ f.total }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<hr/>
+
+<section id="distintivo">
+    <h2>5. Vocabulario distintivo por década (<em>log-odds</em>)</h2>
+    <p class="muted">Palabras y bigramas estadísticamente más característicos de cada década respecto al resto del corpus. Haz clic en cualquier término español para buscarlo.</p>
+
+    <h3>Español (<code>cuba.cu</code>)</h3>
+    <div class="decade-grid">
+        {% for d in analysis.distinctive_es %}
+        <article class="decade-card">
+            <header><strong>{{ d.decade }}</strong></header>
+            <p class="term-tags">
+                {% for t in d.unigrams %}
+                <a class="term-chip" href="{{ url_for('results', term=t) }}">{{ t }}</a>
+                {% endfor %}
+            </p>
+            <p class="bigram-list">
+                <small><strong>Bigramas:</strong> {{ d.bigrams | join(' · ') }}</small>
+            </p>
+        </article>
+        {% endfor %}
+    </div>
+
+    <h3>Inglés (<code>LANIC/FBIS</code>, 1959–1996)</h3>
+    <div class="decade-grid">
+        {% for d in analysis.distinctive_en %}
+        <article class="decade-card">
+            <header><strong>{{ d.decade }}</strong></header>
+            <p class="term-tags">
+                {% for t in d.unigrams %}
+                <span class="term-chip term-chip-en">{{ t }}</span>
+                {% endfor %}
+            </p>
+            <p class="bigram-list">
+                <small><strong>Bigramas:</strong> {{ d.bigrams | join(' · ') }}</small>
+            </p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<hr/>
+
+<section id="coocurrencias">
+    <h2>6. Principales co-ocurrencias conceptuales (español)</h2>
+    <p class="muted">Pares de conceptos con mayor correlación de densidad en los mismos discursos.</p>
+    <div class="overflow-auto">
+        <table class="compact-table">
+            <thead>
+                <tr>
+                    <th>Concepto A</th>
+                    <th>Concepto B</th>
+                    <th class="num">Correlación <em>r</em></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in analysis.cooccurrences %}
+                <tr>
+                    <td>{{ r.concept_a }}</td>
+                    <td>{{ r.concept_b }}</td>
+                    <td class="num"><strong>{{ "%.3f"|format(r.corr_r) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<hr/>
+
+<section id="datos">
+    <h2>7. Descargar datos (CSV)</h2>
+    <div class="csv-list">
+        {% for csv_name in analysis.csv_files %}
+        <a role="button" class="outline secondary csv-btn" href="{{ url_for('analysis_csv', filename=csv_name) }}">
+            <i class="fa-solid fa-file-csv" aria-hidden="true"></i> {{ csv_name }}
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+    const filterButtons = document.querySelectorAll("#group-filters .filter-btn");
+    const conceptRows = document.querySelectorAll("#concepts-table tbody tr");
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const selected = btn.dataset.group;
+            filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+            conceptRows.forEach((row) => {
+                row.hidden = selected !== "all" && row.dataset.group !== selected;
+            });
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

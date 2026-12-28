@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import sqlite3
 
-from matplotlib.figure import Figure
 import numpy as np
 import pandas as pd
 
@@ -15,6 +14,20 @@ from .concepts import (
     Concept,
     compile_concept_pattern,
     fold_es_accents,
+)
+from .plot_theme import (
+    ACCENT_CYAN,
+    ACCENT_GOLD,
+    BRAND_BLUE,
+    BRAND_HEATMAP_CMAP,
+    FIG_BG,
+    SERIES_COLORS,
+    SPINE_COLOR,
+    TEXT_MUTED,
+    TEXT_PRIMARY,
+    create_dark_figure,
+    style_axes,
+    style_legend,
 )
 from .stopwords import strip_stage_directions, tokenize
 
@@ -421,17 +434,20 @@ def save_figures(
     yr_fig_es: pd.DataFrame,
     comp_df: pd.DataFrame,
 ) -> list[Path]:
-    """Genera las 6 figuras analíticas en analysis/figures/."""
+    """Genera las 6 figuras analíticas en analysis/figures/ con estética oscura PicoCSS."""
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
 
     # 1. Cobertura anual ES vs EN (volumen de texto en KB)
-    fig = Figure(figsize=(13, 5.5), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(13, 5.2), dpi=150)
     ax = fig.subplots()
     years = list(range(1959, 2009))
 
-    es_kb = df_es.groupby("year")["texto"].apply(lambda s: s.str.len().sum() / 1000).reindex(years, fill_value=0)
+    es_kb = (
+        df_es.groupby("year")["texto"]
+        .apply(lambda s: s.str.len().sum() / 1000)
+        .reindex(years, fill_value=0)
+    )
     en_sp_kb = (
         df_en_all[df_en_all["doc_type"] == "speech"]
         .groupby("year")["texto"]
@@ -447,29 +463,38 @@ def save_figures(
 
     x = np.arange(len(years))
     w = 0.42
-    ax.bar(x - w / 2, es_kb.values, width=w, label="Español (cuba.cu, 1959–2008)", color="#0b5394")
-    ax.bar(x + w / 2, en_sp_kb.values, width=w, label="Inglés FBIS: discursos (1959–1996)", color="#e67e22")
+    ax.bar(x - w / 2, es_kb.values, width=w, label="Español (cuba.cu, 1959–2008)", color=ACCENT_CYAN)
+    ax.bar(x + w / 2, en_sp_kb.values, width=w, label="Inglés FBIS: discursos (1959–1996)", color="#fb923c")
     ax.bar(
         x + w / 2,
         en_iv_kb.values,
         width=w,
         bottom=en_sp_kb.values,
         label="Inglés FBIS: entrevistas (1959–1996)",
-        color="#f5b041",
+        color=ACCENT_GOLD,
     )
-    ax.axvline(years.index(1996) + 0.5, color="#c0392b", linestyle="--", linewidth=1.3, label="Corte corpus inglés (1996)")
+    ax.axvline(
+        years.index(1996) + 0.5,
+        color="#f87171",
+        linestyle="--",
+        linewidth=1.3,
+        label="Corte corpus inglés (1996)",
+    )
     ax.set_xticks(x[::3])
     ax.set_xticklabels([str(y) for y in years[::3]], rotation=45)
-    ax.set_ylabel("Volumen de texto (KB)")
-    ax.set_title("Cobertura comparada por año: corpus español (cuba.cu) vs inglés (LANIC/FBIS)")
-    ax.grid(axis="y", linestyle="--", alpha=0.35)
-    ax.legend(loc="upper right", fontsize=9)
+    style_axes(
+        ax,
+        title="Cobertura comparada por año: español (cuba.cu) vs inglés (LANIC/FBIS)",
+        ylabel="Volumen de texto (KB)",
+        grid_axis="y",
+    )
+    style_legend(ax, loc="upper right")
     p1 = FIGURES_DIR / "01_corpus_coverage_es_vs_en.png"
-    fig.savefig(p1)
+    fig.savefig(p1, facecolor=FIG_BG)
     saved.append(p1)
 
     # 2. Mapa de calor de conceptos por década en español (intensidad relativa por fila)
-    ordered_concepts = [c for c in CONCEPTS]
+    ordered_concepts = list(CONCEPTS)
     mat = np.array(
         [
             [dec_es.loc[dec_es["decade"] == d, f"{c.key}_per10k"].iloc[0] for d in DECADE_LABELS_ES]
@@ -477,117 +502,133 @@ def save_figures(
         ],
         dtype=float,
     )
-    # Normalizar cada fila por su máximo (0..1) para ver claramente en qué década brilla cada concepto
     row_max = np.maximum(mat.max(axis=1, keepdims=True), 1e-9)
     mat_norm = mat / row_max
 
-    fig = Figure(figsize=(10.5, 13.5), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(10.5, 13.2), dpi=150)
     ax = fig.subplots()
-    im = ax.imshow(mat_norm, aspect="auto", cmap="YlOrRd", vmin=0, vmax=1)
+    im = ax.imshow(mat_norm, aspect="auto", cmap=BRAND_HEATMAP_CMAP, vmin=0, vmax=1)
+    ax.set_facecolor(FIG_BG)
     ax.set_xticks(range(len(DECADE_LABELS_ES)))
-    ax.set_xticklabels(DECADE_LABELS_ES, fontsize=10, fontweight="bold")
+    ax.set_xticklabels(DECADE_LABELS_ES, fontsize=10, fontweight="bold", color=TEXT_PRIMARY)
     ax.set_yticks(range(len(ordered_concepts)))
-    ax.set_yticklabels([f"{c.label}" for c in ordered_concepts], fontsize=8.5)
+    ax.set_yticklabels([c.label for c in ordered_concepts], fontsize=8.5, color=TEXT_PRIMARY)
+    ax.tick_params(colors=TEXT_MUTED, length=0)
+    for sp in ax.spines.values():
+        sp.set_color(SPINE_COLOR)
+        sp.set_linewidth(0.8)
+
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             val = mat[i, j]
-            txt_color = "white" if mat_norm[i, j] > 0.62 else "#1a1a1a"
-            ax.text(j, i, f"{val:.1f}", ha="center", va="center", color=txt_color, fontsize=7.5)
+            txt_color = "#111827" if mat_norm[i, j] > 0.72 else TEXT_PRIMARY
+            weight = "bold" if mat_norm[i, j] > 0.99 else "normal"
+            ax.text(j, i, f"{val:.1f}", ha="center", va="center", color=txt_color, fontsize=7.8, fontweight=weight)
+
     ax.set_title(
-        "Conceptos por década en español (menciones por 10.000 palabras; color = pico relativo por fila)",
+        "Conceptos por década en español (menciones / 10.000 palabras; color = pico relativo)",
+        color=TEXT_PRIMARY,
         fontsize=11,
-        pad=12,
+        fontweight="bold",
+        pad=14,
     )
-    fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02, label="Intensidad relativa respecto al pico del concepto")
+    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+    cbar.set_label("Intensidad relativa respecto al pico del concepto", color=TEXT_MUTED, fontsize=9)
+    cbar.ax.yaxis.set_tick_params(color=TEXT_MUTED, labelcolor=TEXT_MUTED)
+    cbar.outline.set_edgecolor(SPINE_COLOR)
     p2 = FIGURES_DIR / "02_concepts_heatmap_es.png"
-    fig.savefig(p2)
+    fig.savefig(p2, facecolor=FIG_BG)
     saved.append(p2)
 
     # 3. Evolución ideológica y geopolítica (ES, media móvil 3 años)
-    fig = Figure(figsize=(13, 7.5), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(13, 7.4), dpi=150)
     axes = fig.subplots(2, 1, sharex=True)
     yr_idx = yr_es.set_index("year").reindex(years, fill_value=0)
 
     top_series = [
-        ("revolucion", "Revolución", "#c0392b"),
-        ("socialismo_comunismo", "Socialismo / Comunismo", "#8e44ad"),
-        ("imperialismo", "Imperialismo / Yanqui", "#2c3e50"),
-        ("libertad", "Libertad", "#16a085"),
-        ("democracia", "Democracia", "#2980b9"),
+        ("revolucion", "Revolución", SERIES_COLORS[2]),
+        ("socialismo_comunismo", "Socialismo / Comunismo", SERIES_COLORS[4]),
+        ("imperialismo", "Imperialismo / Yanqui", SERIES_COLORS[1]),
+        ("libertad", "Libertad", SERIES_COLORS[3]),
+        ("democracia", "Democracia", SERIES_COLORS[0]),
     ]
     for k, lbl, col in top_series:
         s = yr_idx[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
-        axes[0].plot(years, s, label=lbl, color=col, linewidth=2)
-    axes[0].set_title("Eje ideológico en español (1959–2008, menciones por 10.000 palabras, media móvil 3 años)")
-    axes[0].set_ylabel("Menciones / 10k")
-    axes[0].grid(True, linestyle="--", alpha=0.35)
-    axes[0].legend(ncol=3, fontsize=9)
+        axes[0].plot(years, s, label=lbl, color=col, linewidth=2.1)
+    style_axes(
+        axes[0],
+        title="Eje ideológico en español (1959–2008, menciones / 10k palabras, media móvil 3 años)",
+        ylabel="Menciones / 10k",
+    )
+    style_legend(axes[0], ncol=3, loc="upper right")
 
     geo_series = [
-        ("estados_unidos", "Estados Unidos", "#1f77b4"),
-        ("urss_bloque_socialista", "URSS / Campo socialista", "#d62728"),
-        ("bloqueo_embargo", "Bloqueo / Embargo", "#ff7f0e"),
-        ("globalizacion", "Globalización", "#2ca02c"),
-        ("terrorismo_exilio", "Terrorismo / Exilio", "#9467bd"),
+        ("estados_unidos", "Estados Unidos", SERIES_COLORS[0]),
+        ("urss_bloque_socialista", "URSS / Campo socialista", SERIES_COLORS[2]),
+        ("bloqueo_embargo", "Bloqueo / Embargo", SERIES_COLORS[1]),
+        ("globalizacion", "Globalización", SERIES_COLORS[3]),
+        ("terrorismo_exilio", "Terrorismo / Exilio", SERIES_COLORS[4]),
     ]
     for k, lbl, col in geo_series:
         s = yr_idx[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
-        axes[1].plot(years, s, label=lbl, color=col, linewidth=2)
-    axes[1].axvline(1991, color="gray", linestyle=":", linewidth=1.2)
-    axes[1].text(1991.3, axes[1].get_ylim()[1] * 0.88, "Fin URSS (1991)", fontsize=8, color="gray")
-    axes[1].set_title("Eje geopolítico y agenda global en español (1959–2008)")
-    axes[1].set_xlabel("Año")
-    axes[1].set_ylabel("Menciones / 10k")
-    axes[1].grid(True, linestyle="--", alpha=0.35)
-    axes[1].legend(ncol=3, fontsize=9)
+        axes[1].plot(years, s, label=lbl, color=col, linewidth=2.1)
+    axes[1].axvline(1991, color=TEXT_MUTED, linestyle=":", linewidth=1.2)
+    axes[1].text(1991.4, axes[1].get_ylim()[1] * 0.88, "Fin URSS (1991)", fontsize=8.5, color=TEXT_MUTED)
+    style_axes(
+        axes[1],
+        title="Eje geopolítico y agenda global en español (1959–2008)",
+        xlabel="Año",
+        ylabel="Menciones / 10k",
+    )
+    style_legend(axes[1], ncol=3, loc="upper left")
     p3 = FIGURES_DIR / "03_ideology_geopolitics_trends_es.png"
-    fig.savefig(p3)
+    fig.savefig(p3, facecolor=FIG_BG)
     saved.append(p3)
 
     # 4. Economía y estado social (ES, media móvil 3 años)
-    fig = Figure(figsize=(13, 7.5), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(13, 7.4), dpi=150)
     axes = fig.subplots(2, 1, sharex=True)
 
     econ_series = [
-        ("reforma_agraria_campo", "Reforma agraria / Campo", "#27ae60"),
-        ("azucar_zafra", "Azúcar / Zafra", "#d35400"),
-        ("deuda_fmi", "Deuda externa / FMI", "#c0392b"),
-        ("periodo_especial_energia", "Período Especial / Energía", "#8e44ad"),
-        ("turismo_divisas", "Turismo / Divisas", "#2980b9"),
+        ("reforma_agraria_campo", "Reforma agraria / Campo", SERIES_COLORS[3]),
+        ("azucar_zafra", "Azúcar / Zafra", SERIES_COLORS[5]),
+        ("deuda_fmi", "Deuda externa / FMI", SERIES_COLORS[2]),
+        ("periodo_especial_energia", "Período Especial / Energía", SERIES_COLORS[4]),
+        ("turismo_divisas", "Turismo / Divisas", SERIES_COLORS[0]),
     ]
     for k, lbl, col in econ_series:
         s = yr_idx[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
-        axes[0].plot(years, s, label=lbl, color=col, linewidth=2)
-    axes[0].set_title("Ciclos económicos en los discursos de Fidel (ES, 1959–2008, media móvil 3 años)")
-    axes[0].set_ylabel("Menciones / 10k")
-    axes[0].grid(True, linestyle="--", alpha=0.35)
-    axes[0].legend(ncol=3, fontsize=9)
+        axes[0].plot(years, s, label=lbl, color=col, linewidth=2.1)
+    style_axes(
+        axes[0],
+        title="Ciclos económicos en los discursos de Fidel (ES, 1959–2008, media móvil 3 años)",
+        ylabel="Menciones / 10k",
+    )
+    style_legend(axes[0], ncol=3, loc="upper right")
 
     soc_series = [
-        ("educacion", "Educación y escuelas", "#1f77b4"),
-        ("salud", "Salud y medicina", "#e74c3c"),
-        ("ciencia_tecnologia", "Ciencia y biotecnología", "#9b59b6"),
-        ("medio_ambiente", "Medio ambiente y clima", "#16a085"),
-        ("derechos_humanos", "Derechos humanos", "#f39c12"),
+        ("educacion", "Educación y escuelas", SERIES_COLORS[0]),
+        ("salud", "Salud y medicina", SERIES_COLORS[2]),
+        ("ciencia_tecnologia", "Ciencia y biotecnología", SERIES_COLORS[4]),
+        ("medio_ambiente", "Medio ambiente y clima", SERIES_COLORS[3]),
+        ("derechos_humanos", "Derechos humanos", SERIES_COLORS[1]),
     ]
     for k, lbl, col in soc_series:
         s = yr_idx[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
-        axes[1].plot(years, s, label=lbl, color=col, linewidth=2)
-    axes[1].set_title("Estado social, ciencia y nueva agenda (ES, 1959–2008)")
-    axes[1].set_xlabel("Año")
-    axes[1].set_ylabel("Menciones / 10k")
-    axes[1].grid(True, linestyle="--", alpha=0.35)
-    axes[1].legend(ncol=3, fontsize=9)
+        axes[1].plot(years, s, label=lbl, color=col, linewidth=2.1)
+    style_axes(
+        axes[1],
+        title="Estado social, ciencia y nueva agenda (ES, 1959–2008)",
+        xlabel="Año",
+        ylabel="Menciones / 10k",
+    )
+    style_legend(axes[1], ncol=3, loc="upper right")
     p4 = FIGURES_DIR / "04_economy_society_trends_es.png"
-    fig.savefig(p4)
+    fig.savefig(p4, facecolor=FIG_BG)
     saved.append(p4)
 
     # 5. Contraste directo ES vs EN (1959–1996) en 6 conceptos clave
-    fig = Figure(figsize=(13.5, 8), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(13.5, 8.0), dpi=150)
     axes = fig.subplots(2, 3, sharex=True)
     yrs_96 = list(range(1959, 1997))
     es96 = yr_es.set_index("year").reindex(yrs_96, fill_value=0)
@@ -605,58 +646,67 @@ def save_figures(
     for ax, (k, lbl) in zip(axes.flat, panels):
         s_es = es96[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
         s_en = en96[f"{k}_per10k"].rolling(3, center=True, min_periods=1).mean()
-        ax.plot(yrs_96, s_es, label="Español (cuba.cu)", color="#0b5394", linewidth=2)
-        ax.plot(yrs_96, s_en, label="Inglés (LANIC/FBIS)", color="#e67e22", linewidth=2, linestyle="--")
+        ax.plot(yrs_96, s_es, label="Español (cuba.cu)", color=ACCENT_CYAN, linewidth=2.1)
+        ax.plot(yrs_96, s_en, label="Inglés (LANIC/FBIS)", color=ACCENT_GOLD, linewidth=2.0, linestyle="--")
         r_val = r_map.get(k)
         r_str = f"r = {r_val:.2f}" if r_val is not None else ""
-        ax.set_title(f"{lbl} ({r_str})", fontsize=10)
-        ax.grid(True, linestyle="--", alpha=0.35)
-    axes[0, 0].legend(fontsize=8.5)
-    axes[0, 0].set_ylabel("Menciones / 10k")
-    axes[1, 0].set_ylabel("Menciones / 10k")
-    fig.suptitle("Contraste temporal ES vs EN (1959–1996, media móvil 3 años)", fontsize=12, fontweight="bold")
+        style_axes(ax, title=f"{lbl} ({r_str})", grid_axis="y")
+    style_legend(axes[0, 0], fontsize=8.2)
+    axes[0, 0].set_ylabel("Menciones / 10k", color=TEXT_MUTED)
+    axes[1, 0].set_ylabel("Menciones / 10k", color=TEXT_MUTED)
+    fig.suptitle(
+        "Contraste temporal ES vs EN (1959–1996, media móvil 3 años)",
+        color=TEXT_PRIMARY,
+        fontsize=12.5,
+        fontweight="bold",
+    )
     p5 = FIGURES_DIR / "05_es_vs_en_comparison_1959_1996.png"
-    fig.savefig(p5)
+    fig.savefig(p5, facecolor=FIG_BG)
     saved.append(p5)
 
     # 6. Presidentes de EE. UU. y figuras históricas (ES, 1959–2008)
-    fig = Figure(figsize=(13, 7.5), dpi=140)
-    fig.set_tight_layout(True)
+    fig = create_dark_figure(figsize=(13, 7.4), dpi=150)
     axes = fig.subplots(2, 1, sharex=True)
     fig_idx = yr_fig_es.set_index("year").reindex(years, fill_value=0)
 
     pres = [
-        ("kennedy", "Kennedy", "#1f77b4"),
-        ("nixon", "Nixon", "#7f7f7f"),
-        ("carter", "Carter", "#2ca02c"),
-        ("reagan", "Reagan", "#d62728"),
-        ("clinton", "Clinton", "#9467bd"),
-        ("bush", "Bush", "#ff7f0e"),
+        ("kennedy", "Kennedy", SERIES_COLORS[0]),
+        ("nixon", "Nixon", "#cbd5e1"),
+        ("carter", "Carter", SERIES_COLORS[3]),
+        ("reagan", "Reagan", SERIES_COLORS[2]),
+        ("clinton", "Clinton", SERIES_COLORS[4]),
+        ("bush", "Bush", SERIES_COLORS[1]),
     ]
     for k, lbl, col in pres:
-        axes[0].plot(years, fig_idx[f"{k}_count"], label=lbl, color=col, linewidth=1.8)
-    axes[0].set_title("Menciones anuales de presidentes de EE. UU. (corpus español, 1959–2008)")
-    axes[0].set_ylabel("Menciones absolutas")
-    axes[0].grid(True, linestyle="--", alpha=0.35)
-    axes[0].legend(ncol=6, fontsize=9)
+        axes[0].plot(years, fig_idx[f"{k}_count"], label=lbl, color=col, linewidth=1.9)
+    style_axes(
+        axes[0],
+        title="Menciones anuales de presidentes de EE. UU. (corpus español, 1959–2008)",
+        ylabel="Menciones absolutas",
+    )
+    style_legend(axes[0], ncol=6, loc="upper center")
 
     hist = [
-        ("marti", "José Martí", "#0b5394"),
-        ("che", "Che Guevara", "#c0392b"),
-        ("lenin", "Lenin", "#8e44ad"),
-        ("allende", "Allende", "#27ae60"),
-        ("gorbachov", "Gorbachov", "#7f8c8d"),
-        ("chavez", "Hugo Chávez", "#d35400"),
+        ("marti", "José Martí", SERIES_COLORS[0]),
+        ("che", "Che Guevara", SERIES_COLORS[2]),
+        ("lenin", "Lenin", SERIES_COLORS[4]),
+        ("allende", "Allende", SERIES_COLORS[3]),
+        ("gorbachov", "Gorbachov", "#cbd5e1"),
+        ("chavez", "Hugo Chávez", SERIES_COLORS[1]),
     ]
     for k, lbl, col in hist:
-        axes[1].plot(years, fig_idx[f"{k}_count"], label=lbl, color=col, linewidth=1.8)
-    axes[1].set_title("Menciones anuales de figuras históricas y políticas (corpus español, 1959–2008)")
-    axes[1].set_xlabel("Año")
-    axes[1].set_ylabel("Menciones absolutas")
-    axes[1].grid(True, linestyle="--", alpha=0.35)
-    axes[1].legend(ncol=6, fontsize=9)
+        axes[1].plot(years, fig_idx[f"{k}_count"], label=lbl, color=col, linewidth=1.9)
+    hist_max = int(fig_idx[[f"{k}_count" for k, _, _ in hist]].to_numpy().max())
+    axes[1].set_ylim(bottom=0, top=max(hist_max * 1.18, 1))
+    style_axes(
+        axes[1],
+        title="Menciones anuales de figuras históricas y políticas (corpus español, 1959–2008)",
+        xlabel="Año",
+        ylabel="Menciones absolutas",
+    )
+    style_legend(axes[1], ncol=6, loc="upper right")
     p6 = FIGURES_DIR / "06_us_presidents_and_figures_es.png"
-    fig.savefig(p6)
+    fig.savefig(p6, facecolor=FIG_BG)
     saved.append(p6)
 
     return saved
