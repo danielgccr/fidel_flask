@@ -1,18 +1,21 @@
 {% extends 'base.html' %}
 {% block content %}
-        <header>
-            <h1>Ecos del huracán Ruz, originario de Birán (1959-2008)</h1>
-        </header>
-        <hr/>
-        <p>¿De qué hablaba el Fifo? Se aceptan términos en la búsqueda, como <mark>libertad</mark> o <mark>Estados Unidos</mark>.</p>
+        <p>¿De qué hablaba el huracán Ruz, también conocido como el Fifo? Se aceptan términos en la búsqueda, como <mark>libertad</mark> o <mark>Estados Unidos</mark>.</p>
         <form method="post" role="search">
             <input
                 type="text"
                 name="search"
                 id="search"
-                placeholder="Inserta un término"
+                list="concept-suggestions"
+                placeholder="Inserta un término o elige un concepto clave"
+                autocomplete="off"
                 required
             />
+            <datalist id="concept-suggestions">
+                {% for suggestion in all_suggestions %}
+                <option value="{{ suggestion }}"></option>
+                {% endfor %}
+            </datalist>
             <button type="submit">Buscar</button>
         </form>
         {% with messages = get_flashed_messages() %}
@@ -22,6 +25,25 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}
+
+        <section class="suggestions-box" aria-label="Conceptos clave sugeridos">
+            <div class="suggestions-header">
+                <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Conceptos clave sugeridos</h3>
+                <a href="{{ url_for('analisis') }}" class="suggestions-more">Ver análisis por décadas &rarr;</a>
+            </div>
+            <div class="suggestions-groups">
+                {% for group_name, terms in suggestion_groups %}
+                <div class="suggestion-group">
+                    <span class="suggestion-group-label">{{ group_name }}</span>
+                    <div class="term-tags">
+                        {% for item in terms %}
+                        <a class="term-chip" href="{{ url_for('results', term=item) }}">{{ item }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
 
         <hr/>
         <h2>Búsquedas guardadas</h2>

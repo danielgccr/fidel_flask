@@ -321,3 +321,57 @@
     padding: .35em .75em;
     font-size: .82em;
 }
+
+/* Sugerencias de búsqueda en portada y sin resultados */
+.suggestions-box {
+    margin: 1.25em 0 1.5em 0;
+    padding: 1em 1.15em;
+    border: 1px solid #263244;
+    border-radius: 8px;
+    background: #161b24;
+}
+.suggestions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5em;
+    margin-bottom: .85em;
+}
+.suggestions-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+.suggestions-header i {
+    color: #ffcd02;
+    margin-right: .3em;
+}
+.suggestions-more {
+    font-size: .85em;
+    text-decoration: none;
+}
+.suggestions-groups {
+    display: flex;
+    flex-direction: column;
+    gap: .65em;
+}
+.suggestion-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5em .75em;
+}
+.suggestion-group-label {
+    min-width: 11.5rem;
+    font-size: .82em;
+    font-weight: 700;
+    color: var(--pico-muted-color);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.suggestion-group .term-tags {
+    margin-bottom: 0;
+}
+.no-results-suggestions {
+    margin: 1em 0 1.5em 0;
+}

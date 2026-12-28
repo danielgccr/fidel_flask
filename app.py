@@ -96,6 +96,83 @@ CONCEPT_SEARCH_TERMS: dict[str, str] = {
     "chavez": "Chávez",
 }
 
+SUGGESTION_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "Ideología y consignas",
+        (
+            "revolución",
+            "socialismo",
+            "imperialismo",
+            "capitalismo",
+            "libertad",
+            "democracia",
+            "Patria o Muerte",
+            "Batalla de Ideas",
+        ),
+    ),
+    (
+        "Geopolítica",
+        (
+            "Estados Unidos",
+            "bloqueo",
+            "URSS",
+            "América Latina",
+            "Tercer Mundo",
+            "terrorismo",
+            "globalización",
+            "derechos humanos",
+        ),
+    ),
+    (
+        "Economía y sociedad",
+        (
+            "reforma agraria",
+            "azúcar",
+            "deuda externa",
+            "período especial",
+            "turismo",
+            "educación",
+            "salud",
+            "ciencia",
+            "medio ambiente",
+        ),
+    ),
+    (
+        "Figuras clave",
+        (
+            "Martí",
+            "Che",
+            "Lenin",
+            "Kennedy",
+            "Nixon",
+            "Reagan",
+            "Clinton",
+            "Bush",
+            "Allende",
+            "Gorbachov",
+            "Chávez",
+        ),
+    ),
+)
+
+
+def get_all_suggestion_terms() -> list[str]:
+    """Lista deduplicada de términos clave para el autocompletado del buscador."""
+    seen: set[str] = set()
+    terms: list[str] = []
+    for _, group_terms in SUGGESTION_GROUPS:
+        for t in group_terms:
+            key = t.lower()
+            if key not in seen:
+                seen.add(key)
+                terms.append(t)
+    for t in CONCEPT_SEARCH_TERMS.values():
+        key = t.lower()
+        if key not in seen:
+            seen.add(key)
+            terms.append(t)
+    return terms
+
 ACCENT_MAP = {
     "a": "[aáàäâ]",
     "á": "[aáàäâ]",
@@ -272,7 +349,12 @@ def index():
         else:
             return redirect(url_for("results", term=term))
 
-    return render_template("biran.html", title="Ecos de Ruz, de Birán")
+    return render_template(
+        "biran.html",
+        title="Ecos de Ruz, de Birán",
+        suggestion_groups=SUGGESTION_GROUPS,
+        all_suggestions=get_all_suggestion_terms(),
+    )
 
 
 @app.route("/results/<path:term>/", methods=["GET"])
@@ -286,7 +368,21 @@ def results(term: str):
 
     if df.empty:
         return render_template(
-            "biran_no_results.html", term=term, title="No hay resultados"
+            "biran_no_results.html",
+            term=term,
+            title="No hay resultados",
+            quick_suggestions=(
+                "libertad",
+                "revolución",
+                "Estados Unidos",
+                "bloqueo",
+                "reforma agraria",
+                "período especial",
+                "deuda externa",
+                "Martí",
+                "Che",
+                "Bush",
+            ),
         )
 
     n_records = len(df)
