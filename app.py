@@ -1,11 +1,13 @@
 import base64
 from contextlib import closing
+from functools import lru_cache
 from io import BytesIO
 import math
 import os
 from pathlib import Path
 import re
 import sqlite3
+import threading
 
 from dotenv import load_dotenv
 from flask import (
@@ -23,7 +25,7 @@ from markupsafe import Markup, escape
 from matplotlib.ticker import MaxNLocator
 import pandas as pd
 
-from nlp.concepts import CONCEPTS, KEY_FIGURES
+from nlp.concepts import CONCEPTS, KEY_FIGURES, fold_es_accents
 from nlp.plot_theme import (
     ACCENT_CYAN,
     ACCENT_GOLD,
@@ -218,14 +220,49 @@ def build_term_pattern(term: str) -> re.Pattern[str]:
     return re.compile(f"{prefix}{body}{suffix}", re.IGNORECASE)
 
 
-def build_extract(texto: str, pattern: re.Pattern[str], radius: int = 120) -> Markup:
-    """Extrae un fragmento seguro con la primera coincidencia resaltada en <mark>."""
-    match = pattern.search(texto)
-    if not match:
+_INDEX_LOCK = threading.Lock()
+_SEARCH_INDEX: list[tuple[int, str, str, int, str, str]] | None = None
+
+
+def _get_search_index() -> list[tuple[int, str, str, int, str, str]]:
+    """Carga una sola vez en RAM un índice plegado compacto (~45 MB, 1 byte/carácter)."""
+    global _SEARCH_INDEX
+    if _SEARCH_INDEX is not None:
+        return _SEARCH_INDEX
+
+    with _INDEX_LOCK:
+        if _SEARCH_INDEX is not None:
+            return _SEARCH_INDEX
+
+        with closing(sqlite3.connect(DB_PATH)) as db:
+            rows = db.execute(
+                "SELECT rowid, titulo, date, uris, texto FROM discursos_fidel"
+            ).fetchall()
+
+        index: list[tuple[int, str, str, int, str, str]] = []
+        for rowid, titulo, dt, uri, txt in rows:
+            date_str = str(dt)[:10]
+            year = int(date_str[:4])
+            # Plegar tildes (conservando ñ), pasar a minúsculas y 1-a-1 a latin-1 (1 byte/char)
+            folded = (
+                fold_es_accents((txt or "").lower())
+                .encode("latin-1", errors="replace")
+                .decode("latin-1")
+                .replace("\n", " ")
+            )
+            index.append((rowid, titulo, date_str, year, uri, folded))
+
+        _SEARCH_INDEX = index
+        return _SEARCH_INDEX
+
+
+def build_extract_at(texto: str, start: int, length: int, radius: int = 120) -> Markup:
+    """Extrae un fragmento seguro con la coincidencia en [start:start+length] resaltada."""
+    if start < 0 or length <= 0:
         snippet = re.sub(r"\s+", " ", texto[: radius * 2]).strip()
         return Markup(escape(snippet))
 
-    start, end = match.span()
+    end = min(len(texto), start + length)
     left_bound = max(0, start - radius)
     right_bound = min(len(texto), end + radius)
 
@@ -240,31 +277,130 @@ def build_extract(texto: str, pattern: re.Pattern[str], radius: int = 120) -> Ma
     )
 
 
-def search_discursos(term: str) -> tuple[pd.DataFrame, re.Pattern[str]]:
-    """Busca menciones del término en SQLite mediante consulta parametrizada."""
-    pattern = build_term_pattern(term)
+def build_extract(texto: str, pattern: re.Pattern[str], radius: int = 120) -> Markup:
+    """Extrae un fragmento seguro con la primera coincidencia resaltada en <mark>."""
+    match = pattern.search(texto)
+    if not match:
+        return build_extract_at(texto, -1, 0, radius=radius)
+    start, end = match.span()
+    return build_extract_at(texto, start, end - start, radius=radius)
 
-    def count_matches(texto: str | None) -> int:
-        if not texto:
-            return 0
-        return len(pattern.findall(texto))
 
-    query = """
-        WITH scored AS MATERIALIZED (
-            SELECT titulo, date, uris, texto, count_matches(texto) AS no_words
-            FROM discursos_fidel
-        )
-        SELECT titulo, date, uris, texto, no_words
-        FROM scored
-        WHERE no_words > 0
-        ORDER BY no_words DESC, date DESC;
-    """
-
+def _fetch_texts_by_rowid(rowids: list[int]) -> dict[int, str]:
+    """Lee de SQLite solo los textos necesarios para los 15 resultados de la página actual."""
+    if not rowids:
+        return {}
+    placeholders = ",".join("?" * len(rowids))
     with closing(sqlite3.connect(DB_PATH)) as db:
-        db.create_function("count_matches", 1, count_matches)
-        df = pd.read_sql_query(query, db)
+        rows = db.execute(
+            f"SELECT rowid, texto FROM discursos_fidel WHERE rowid IN ({placeholders})",
+            rowids,
+        ).fetchall()
+    return {rowid: txt for rowid, txt in rows}
 
-    return df, pattern
+
+@lru_cache(maxsize=64)
+def cached_search(normalized_term: str) -> dict | None:
+    """Busca menciones usando el índice compacto en RAM y cachea resultados y gráfico."""
+    folded_term = fold_es_accents(normalized_term.lower())
+    use_fast_find = all(ord(ch) < 256 for ch in folded_term)
+    matches: list[dict] = []
+
+    if use_fast_find:
+        needle = folded_term
+        nlen = len(needle)
+        check_left = needle[0].isalnum()
+        check_right = needle[-1].isalnum()
+
+        for rowid, titulo, date_str, year, uri, folded in _get_search_index():
+            count = 0
+            first_pos = -1
+            idx = 0
+            text_len = len(folded)
+            while True:
+                pos = folded.find(needle, idx)
+                if pos == -1:
+                    break
+                end = pos + nlen
+                if (not check_left or pos == 0 or not folded[pos - 1].isalnum()) and (
+                    not check_right or end == text_len or not folded[end].isalnum()
+                ):
+                    if first_pos == -1:
+                        first_pos = pos
+                    count += 1
+                idx = end
+            if count:
+                matches.append(
+                    {
+                        "rowid": rowid,
+                        "titulo": titulo,
+                        "date": date_str,
+                        "year": year,
+                        "uris": uri,
+                        "no_words": count,
+                        "first_pos": first_pos,
+                        "match_len": nlen,
+                    }
+                )
+    else:
+        pattern = build_term_pattern(normalized_term)
+        with closing(sqlite3.connect(DB_PATH)) as db:
+            rows = db.execute(
+                "SELECT rowid, titulo, date, uris, texto FROM discursos_fidel"
+            ).fetchall()
+        for rowid, titulo, dt, uri, txt in rows:
+            found = list(pattern.finditer(txt or ""))
+            if found:
+                date_str = str(dt)[:10]
+                start, end = found[0].span()
+                matches.append(
+                    {
+                        "rowid": rowid,
+                        "titulo": titulo,
+                        "date": date_str,
+                        "year": int(date_str[:4]),
+                        "uris": uri,
+                        "no_words": len(found),
+                        "first_pos": start,
+                        "match_len": end - start,
+                    }
+                )
+
+    if not matches:
+        return None
+
+    # Desempate: más menciones primero y, a igualdad, fecha más reciente primero
+    matches.sort(key=lambda r: (r["no_words"], r["date"]), reverse=True)
+
+    df = pd.DataFrame(matches)
+    n_records = len(df)
+    total = int(df["no_words"].sum())
+    avg_discurso = round(total / n_records, 2)
+
+    mentions_by_year = df.groupby("year")["no_words"].sum().sort_values(ascending=False)
+    most_common_yr = int(mentions_by_year.index[0])
+    least_common_yr = int(mentions_by_year.index[-1])
+    plot_data = render_mentions_plot(mentions_by_year, normalized_term)
+
+    return {
+        "df": df,
+        "total_records": n_records,
+        "total": total,
+        "avg": avg_discurso,
+        "most_common": most_common_yr,
+        "least_common": least_common_yr,
+        "plot": plot_data,
+    }
+
+
+def search_discursos(term: str) -> tuple[pd.DataFrame, re.Pattern[str]]:
+    """Interfaz de búsqueda compatible (devuelve DataFrame de resultados y patrón)."""
+    normalized = " ".join(term.split())
+    pattern = build_term_pattern(normalized)
+    res = cached_search(normalized)
+    if res is None:
+        return pd.DataFrame(), pattern
+    return res["df"].copy(), pattern
 
 
 def render_mentions_plot(mentions_by_year: pd.Series, term: str) -> str:
@@ -275,7 +411,7 @@ def render_mentions_plot(mentions_by_year: pd.Series, term: str) -> str:
         range(min_year, max_year + 1), fill_value=0
     )
 
-    fig = create_dark_figure(figsize=(12.5, 4.6), dpi=150)
+    fig = create_dark_figure(figsize=(12.5, 4.6), dpi=120)
     ax = fig.subplots()
 
     xs = full_series.index.to_numpy()
@@ -359,14 +495,14 @@ def index():
 
 @app.route("/results/<path:term>/", methods=["GET"])
 def results(term: str):
-    term = term.strip()
+    term = " ".join(term.split())
     if not term:
         flash("Debes especificar un término de búsqueda.")
         return redirect(url_for("index"))
 
-    df, pattern = search_discursos(term)
+    res = cached_search(term)
 
-    if df.empty:
+    if res is None:
         return render_template(
             "biran_no_results.html",
             term=term,
@@ -385,39 +521,34 @@ def results(term: str):
             ),
         )
 
-    n_records = len(df)
-    dates = pd.to_datetime(df["date"])
-    df["year"] = dates.dt.year
-    df["date"] = dates.dt.strftime("%Y-%m-%d")
-
-    total = int(df["no_words"].sum())
-    avg_discurso = round(total / n_records, 2)
-
-    mentions_by_year = df.groupby("year")["no_words"].sum().sort_values(ascending=False)
-    most_common_yr = int(mentions_by_year.index[0])
-    least_common_yr = int(mentions_by_year.index[-1])
+    df = res["df"]
+    n_records = res["total_records"]
 
     total_pages = max(1, math.ceil(n_records / PER_PAGE))
     page = request.args.get("page", 1, type=int) or 1
     page = max(1, min(page, total_pages))
     start = (page - 1) * PER_PAGE
     records = df.iloc[start : start + PER_PAGE].copy()
-    records["extract"] = records["texto"].apply(lambda t: build_extract(t, pattern))
-    records = records.drop(columns=["texto"])
 
-    plot_data = render_mentions_plot(mentions_by_year, term)
+    texts_map = _fetch_texts_by_rowid(records["rowid"].tolist())
+    records["extract"] = [
+        build_extract_at(texts_map.get(rid, ""), pos, mlen)
+        for rid, pos, mlen in zip(
+            records["rowid"], records["first_pos"], records["match_len"]
+        )
+    ]
 
     return render_template(
         "biran_results.html",
         data=records,
-        total=total,
+        total=res["total"],
         total_records=n_records,
         term=term,
         title=f"{n_records} resultados para «{term}»",
-        most_common=most_common_yr,
-        least_common=least_common_yr,
-        plot=plot_data,
-        avg=avg_discurso,
+        most_common=res["most_common"],
+        least_common=res["least_common"],
+        plot=res["plot"],
+        avg=res["avg"],
         page=page,
         total_pages=total_pages,
         has_prev=page > 1,
@@ -427,7 +558,7 @@ def results(term: str):
 
 @app.route("/results/<path:term>/export", methods=["GET"])
 def export_results(term: str):
-    term = term.strip()
+    term = " ".join(term.split())
     if not term:
         abort(400)
 
@@ -435,15 +566,15 @@ def export_results(term: str):
     if fmt not in {"csv", "json"}:
         abort(400)
 
-    df, _ = search_discursos(term)
-    if df.empty:
+    res = cached_search(term)
+    if res is None:
         abort(404)
 
-    dates = pd.to_datetime(df["date"])
+    df = res["df"]
     export_df = pd.DataFrame(
         {
-            "year": dates.dt.year,
-            "date": dates.dt.strftime("%Y-%m-%d"),
+            "year": df["year"],
+            "date": df["date"],
             "titulo": df["titulo"],
             "menciones": df["no_words"],
             "url": df["uris"],
