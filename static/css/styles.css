@@ -1,3 +1,41 @@
+:root {
+    --biran-gold: #c98a00;
+    --biran-danger: #c62828;
+    --biran-danger-hover: #8e0000;
+    --biran-chip-bg: rgba(1, 114, 173, 0.1);
+    --biran-chip-border: rgba(1, 114, 173, 0.3);
+    --biran-chip-en-bg: rgba(217, 119, 6, 0.12);
+    --biran-chip-en-border: rgba(217, 119, 6, 0.35);
+    --biran-chip-en-color: #9a4a06;
+    --biran-peak-bg: rgba(1, 114, 173, 0.13);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --biran-gold: #ffcd02;
+        --biran-danger: #ff6b6b;
+        --biran-danger-hover: #ff9e9e;
+        --biran-chip-bg: rgba(1, 114, 173, 0.18);
+        --biran-chip-border: rgba(56, 189, 248, 0.35);
+        --biran-chip-en-bg: rgba(230, 126, 34, 0.16);
+        --biran-chip-en-border: rgba(251, 191, 36, 0.35);
+        --biran-chip-en-color: #fdba74;
+        --biran-peak-bg: rgba(56, 189, 248, 0.18);
+    }
+}
+
+:root[data-theme="dark"] {
+    --biran-gold: #ffcd02;
+    --biran-danger: #ff6b6b;
+    --biran-danger-hover: #ff9e9e;
+    --biran-chip-bg: rgba(1, 114, 173, 0.18);
+    --biran-chip-border: rgba(56, 189, 248, 0.35);
+    --biran-chip-en-bg: rgba(230, 126, 34, 0.16);
+    --biran-chip-en-border: rgba(251, 191, 36, 0.35);
+    --biran-chip-en-color: #fdba74;
+    --biran-peak-bg: rgba(56, 189, 248, 0.18);
+}
+
 .top-nav {
     border-bottom: 1px solid var(--pico-muted-border-color);
     margin-bottom: 1.25em;
@@ -12,8 +50,26 @@
     text-decoration: underline;
     text-underline-offset: 4px;
 }
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--pico-muted-border-color);
+    color: var(--pico-color);
+    padding: .28em .55em;
+    margin: 0;
+    width: auto;
+    font-size: .88em;
+    line-height: 1.2;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--pico-primary);
+    color: var(--pico-primary);
+}
+
 #results {
-    background-color: #0172ad;
+    background-color: var(--pico-primary-background);
     color: #FFF;
     padding: .5em .75em;
     font-size: 1.15em;
@@ -45,7 +101,7 @@
     border-color: #FFF;
 }
 #favorite {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.7);
 }
 #favorite.is-favorite {
     color: #ffcd02;
@@ -77,14 +133,18 @@
 }
 .content {
     padding: 1em;
-    border: 1px solid #0172ad;
-    border-radius: 4px;
+    border: 1px solid var(--pico-muted-border-color);
+    border-left: 4px solid var(--pico-primary-background);
+    background-color: var(--pico-card-background-color);
+    border-radius: 6px;
     text-decoration: none;
     color: inherit;
     display: block;
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
 .content:hover {
-    opacity: .75;
+    border-color: var(--pico-primary);
+    box-shadow: var(--pico-card-box-shadow);
 }
 .discurso {
     margin-top: .35em;
@@ -92,13 +152,14 @@
 }
 .ocurrencias {
     border-radius: 4px;
-    background-color: #0172ad;
+    background-color: var(--pico-primary-background);
     font-weight: bolder;
     color: #FFF;
     padding: 4px 8px;
     width: fit-content;
     white-space: nowrap;
 }
+/* Gráficas: se mantienen siempre con marco oscuro acorde a Matplotlib */
 #plot {
     margin: 1em auto 1em auto;
     display: block;
@@ -117,23 +178,31 @@
     display: block;
     font-size: .75em;
     font-weight: bolder;
+    color: var(--pico-muted-color);
 }
 .saved-search {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #363636;
-    color: #FFF;
+    background-color: var(--pico-card-background-color);
+    color: var(--pico-color);
     padding: .75em 1em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 6px;
+    margin-bottom: .5em;
 }
 .saved-search a {
-    color: #FFF;
+    color: var(--pico-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+.saved-search a:hover {
+    text-decoration: underline;
 }
 .delete-search {
     background: transparent;
     border: none;
-    color: #ff6b6b;
+    color: var(--biran-danger);
     padding: .2em .4em;
     margin: 0;
     width: auto;
@@ -142,7 +211,7 @@
     line-height: 1;
 }
 .delete-search:hover {
-    color: #ff9e9e;
+    color: var(--biran-danger-hover);
 }
 .flashes {
     background-color: #b71c1c;
@@ -209,6 +278,7 @@
 .kpi-grid {
     margin: 1em 0 1.5em 0;
 }
+/* Marco oscuro fijo para las gráficas de Matplotlib, legible en modo claro y oscuro */
 .figure-card {
     margin: 1.25em 0;
     padding: .75em;
@@ -225,7 +295,11 @@
 .figure-card figcaption {
     margin-top: .5em;
     font-size: .85em;
-    color: var(--pico-muted-color);
+    color: #cbd5e1;
+}
+.figure-card figcaption code {
+    color: #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.1);
 }
 .figures-two-col {
     margin-top: 1.5em;
@@ -244,7 +318,7 @@
 }
 .peak-cell {
     font-weight: 700;
-    background-color: rgba(1, 114, 173, 0.16);
+    background-color: var(--biran-peak-bg);
 }
 .filter-pills {
     display: flex;
@@ -259,15 +333,15 @@
     font-size: .82em;
     border-radius: 999px;
     background: transparent;
-    color: inherit;
+    color: var(--pico-color);
     border: 1px solid var(--pico-muted-border-color);
     cursor: pointer;
 }
 .filter-btn.is-active,
 .filter-btn:hover {
-    background: #0172ad;
+    background: var(--pico-primary-background);
     color: #FFF;
-    border-color: #0172ad;
+    border-color: var(--pico-primary-background);
 }
 .decade-grid {
     display: grid;
@@ -295,16 +369,19 @@
     border-radius: 4px;
     font-size: .82em;
     text-decoration: none;
-    background: rgba(1, 114, 173, 0.14);
-    border: 1px solid rgba(1, 114, 173, 0.3);
+    color: var(--pico-primary);
+    background: var(--biran-chip-bg);
+    border: 1px solid var(--biran-chip-border);
 }
 .term-chip:hover {
-    background: #0172ad;
+    background: var(--pico-primary-background);
     color: #FFF;
+    border-color: var(--pico-primary-background);
 }
 .term-chip-en {
-    background: rgba(230, 126, 34, 0.14);
-    border-color: rgba(230, 126, 34, 0.3);
+    color: var(--biran-chip-en-color);
+    background: var(--biran-chip-en-bg);
+    border-color: var(--biran-chip-en-border);
 }
 .bigram-list {
     margin: 0;
@@ -326,9 +403,10 @@
 .suggestions-box {
     margin: 1.25em 0 1.5em 0;
     padding: 1em 1.15em;
-    border: 1px solid #263244;
+    border: 1px solid var(--pico-muted-border-color);
     border-radius: 8px;
-    background: #161b24;
+    background: var(--pico-card-background-color);
+    box-shadow: var(--pico-card-box-shadow);
 }
 .suggestions-header {
     display: flex;
@@ -343,7 +421,7 @@
     font-size: 1rem;
 }
 .suggestions-header i {
-    color: #ffcd02;
+    color: var(--biran-gold);
     margin-right: .3em;
 }
 .suggestions-more {

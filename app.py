@@ -24,6 +24,7 @@ from flask import (
 from markupsafe import Markup, escape
 from matplotlib.ticker import MaxNLocator
 import pandas as pd
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from nlp.concepts import CONCEPTS, KEY_FIGURES, fold_es_accents
 from nlp.plot_theme import (
@@ -205,6 +206,7 @@ ACCENT_MAP = {
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-fidel-secret-key")
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 
 def build_term_pattern(term: str) -> re.Pattern[str]:
